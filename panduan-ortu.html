@@ -501,86 +501,105 @@
     background-color: #2B6E6B;
   }
 </style>
-<script>
+
+ <script>
   (function () {
-    function salinTeksKeClipboard(teks, onSukses) {
+    function salinKeClipboard(teks, saatBerhasil) {
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(teks).then(onSukses).catch(function () {
-          salinManual(teks, onSukses);
+        navigator.clipboard.writeText(teks).then(saatBerhasil).catch(function () {
+          salinFallback(teks, saatBerhasil);
         });
       } else {
-        salinManual(teks, onSukses);
+        salinFallback(teks, saatBerhasil);
       }
     }
 
-    function salinManual(teks, onSukses) {
-      var ta = document.createElement('textarea');
-      ta.value = teks;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+    function salinFallback(teks, saatBerhasil) {
+      var area = document.createElement('textarea');
+      area.value = teks;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '-9999px';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
       try {
         document.execCommand('copy');
-        if (onSukses) onSukses();
-      } catch (err) {}
-      document.body.removeChild(ta);
+        if (saatBerhasil) saatBerhasil();
+      } catch (e) {}
+      document.body.removeChild(area);
     }
 
-    function pasangTombolSalin() {
-      var bagianGuru = document.getElementById('ngobrol-guru') || document.body;
-      var kandidat = bagianGuru.querySelectorAll('.script-card, .card, .chat-box, .template-card, article, .tip-box, .step-item');
-      var targetKontainer = [];
+    function jalankanPasangTombol() {
+      var semuaBagian = Array.prototype.slice.call(document.querySelectorAll('section, div, article'));
+      var areaGuru = semuaBagian.find(function (el) {
+        var judul = (el.querySelector('h2, h3, .section-title, .section-eyebrow, .section-label') || {}).innerText || '';
+        return /guru|wali kelas|obrolan|chat|komunikasi/i.test(judul);
+      }) || document.body;
 
-      kandidat.forEach(function (el) {
+      var kandidatKartu = Array.prototype.slice.call(
+        areaGuru.querySelectorAll('article, .card, .script-card, .chat-box, .template-card, .tip-box, .step-item, blockquote, .box, div')
+      ).filter(function (el) {
+        if (el === areaGuru || el.classList.contains('container')) return false;
         var teks = (el.innerText || '').trim();
-        var mengandungSalamGuru = /Assalamu'alaikum|Selamat pagi|Selamat siang|Selamat sore|Bu\/Pak|Wali Kelas/i.test(teks);
-        var sudahAdaTombol = el.querySelector('.ruangortu-copy-btn, .copy-script-btn');
-        if (mengandungSalamGuru && !sudahAdaTombol && teks.length > 40) {
-          targetKontainer.push(el);
-        }
+        var punyaSubKartu = el.querySelector('article, .card, .script-card, .chat-box, .template-card, blockquote');
+        return !punyaSubKartu && teks.length >= 60 && !el.querySelector('.ruangortu-copy-btn');
       });
 
-      targetKontainer.forEach(function (box) {
-        var elemenTeks = box.querySelector('.script-text, .chat-text, blockquote, p') || box;
-        var wrap = document.createElement('div');
-        wrap.className = 'ruangortu-copy-wrap';
+      kandidatKartu.forEach(function (kartu) {
+        var wadah = document.createElement('div');
+        wadah.style.marginTop = '10px';
+        wadah.style.display = 'flex';
+        wadah.style.justifyContent = 'flex-end';
 
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'ruangortu-copy-btn';
-        btn.textContent = 'Salin Pesan';
+        var tombol = document.createElement('button');
+        tombol.type = 'button';
+        tombol.className = 'ruangortu-copy-btn';
+        tombol.textContent = 'Salin Pesan';
+        tombol.style.backgroundColor = '#163339';
+        tombol.style.color = '#FFFFFF';
+        tombol.style.border = 'none';
+        tombol.style.borderRadius = '999px';
+        tombol.style.padding = '7px 14px';
+        tombol.style.fontSize = '0.78rem';
+        tombol.style.fontWeight = '700';
+        tombol.style.cursor = 'pointer';
 
-        btn.addEventListener('click', function () {
-          var kloning = elemenTeks.cloneNode(true);
-          var tombolDiDalam = kloning.querySelectorAll('.ruangortu-copy-wrap, .ruangortu-copy-btn, .copy-script-btn');
-          tombolDiDalam.forEach(function (n) { n.remove(); });
-          var isiPesan = (kloning.innerText || kloning.textContent || '').trim();
+        tombol.addEventListener('click', function () {
+          var klon = kartu.cloneNode(true);
+          var tombolKlon = klon.querySelectorAll('.ruangortu-copy-btn, button');
+          tombolKlon.forEach(function (t) { t.remove(); });
+          var labelKartu = klon.querySelector('.script-label, .card-label, .badge, h3, h4');
+          if (labelKartu && labelKartu.innerText.length < 70) {
+            labelKartu.remove();
+          }
+          var isiBersih = (klon.innerText || klon.textContent || '').trim();
 
-          salinTeksKeClipboard(isiPesan, function () {
-            var labelAwal = btn.textContent;
-            btn.textContent = 'Tersalin ✓';
-            btn.classList.add('copied');
+          salinKeClipboard(isiBersih, function () {
+            var teksLama = tombol.textContent;
+            tombol.textContent = 'Tersalin ✓';
+            tombol.style.backgroundColor = '#2B6E6B';
             setTimeout(function () {
-              btn.textContent = labelAwal;
-              btn.classList.remove('copied');
+              tombol.textContent = teksLama;
+              tombol.style.backgroundColor = '#163339';
             }, 1800);
           });
         });
 
-        wrap.appendChild(btn);
-        box.appendChild(wrap);
+        wadah.appendChild(tombol);
+        kartu.appendChild(wadah);
       });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', pasangTombolSalin);
+      document.addEventListener('DOMContentLoaded', jalankanPasangTombol);
     } else {
-      pasangTombolSalin();
+      jalankanPasangTombol();
     }
+    setTimeout(jalankanPasangTombol, 500);
   })();
-</script>
+</script>    
 </body>
 </html>
 
