@@ -479,6 +479,108 @@
 
     <footer class="app-footer">ruangortupaham.id</footer>
   </div>
+  <style>
+  .ruangortu-copy-wrap {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .ruangortu-copy-btn {
+    background-color: #163339;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .ruangortu-copy-btn.copied {
+    background-color: #2B6E6B;
+  }
+</style>
+<script>
+  (function () {
+    function salinTeksKeClipboard(teks, onSukses) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(teks).then(onSukses).catch(function () {
+          salinManual(teks, onSukses);
+        });
+      } else {
+        salinManual(teks, onSukses);
+      }
+    }
+
+    function salinManual(teks, onSukses) {
+      var ta = document.createElement('textarea');
+      ta.value = teks;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (onSukses) onSukses();
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    function pasangTombolSalin() {
+      var bagianGuru = document.getElementById('ngobrol-guru') || document.body;
+      var kandidat = bagianGuru.querySelectorAll('.script-card, .card, .chat-box, .template-card, article, .tip-box, .step-item');
+      var targetKontainer = [];
+
+      kandidat.forEach(function (el) {
+        var teks = (el.innerText || '').trim();
+        var mengandungSalamGuru = /Assalamu'alaikum|Selamat pagi|Selamat siang|Selamat sore|Bu\/Pak|Wali Kelas/i.test(teks);
+        var sudahAdaTombol = el.querySelector('.ruangortu-copy-btn, .copy-script-btn');
+        if (mengandungSalamGuru && !sudahAdaTombol && teks.length > 40) {
+          targetKontainer.push(el);
+        }
+      });
+
+      targetKontainer.forEach(function (box) {
+        var elemenTeks = box.querySelector('.script-text, .chat-text, blockquote, p') || box;
+        var wrap = document.createElement('div');
+        wrap.className = 'ruangortu-copy-wrap';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ruangortu-copy-btn';
+        btn.textContent = 'Salin Pesan';
+
+        btn.addEventListener('click', function () {
+          var kloning = elemenTeks.cloneNode(true);
+          var tombolDiDalam = kloning.querySelectorAll('.ruangortu-copy-wrap, .ruangortu-copy-btn, .copy-script-btn');
+          tombolDiDalam.forEach(function (n) { n.remove(); });
+          var isiPesan = (kloning.innerText || kloning.textContent || '').trim();
+
+          salinTeksKeClipboard(isiPesan, function () {
+            var labelAwal = btn.textContent;
+            btn.textContent = 'Tersalin ✓';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = labelAwal;
+              btn.classList.remove('copied');
+            }, 1800);
+          });
+        });
+
+        wrap.appendChild(btn);
+        box.appendChild(wrap);
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', pasangTombolSalin);
+    } else {
+      pasangTombolSalin();
+    }
+  })();
+</script>
 </body>
 </html>
 
