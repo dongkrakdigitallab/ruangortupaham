@@ -502,7 +502,30 @@
   }
 </style>
 
-<style>
+ <style>
+  .ruangortu-copy-wrap {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ruangortu-copy-btn {
+    background-color: #163339;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+
+  .ruangortu-copy-btn.copied {
+    background-color: #2B6E6B;
+  }
+
   .ruangortu-catatan-box {
     margin-top: 8px;
     display: flex;
@@ -538,11 +561,89 @@
 </style>
 <script>
   (function () {
-    function aktifkanCatatanBiarEnakDidengar() {
-      var areaGuru = document.getElementById('komunikasi-guru') || document.body;
-      var semuaElemen = Array.prototype.slice.call(areaGuru.querySelectorAll('p, div, span, small'));
+    function salinKeClipboard(teks, saatSukses) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(teks).then(saatSukses).catch(function () {
+          salinCadangan(teks, saatSukses);
+        });
+      } else {
+        salinCadangan(teks, saatSukses);
+      }
+    }
 
-      var targetCatatan = semuaElemen.filter(function (el) {
+    function salinCadangan(teks, saatSukses) {
+      var ta = document.createElement('textarea');
+      ta.value = teks;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (saatSukses) saatSukses();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function aktifkanSalinPesan() {
+      var areaGuru = document.getElementById('komunikasi-guru') || document.body;
+      var kartuList = Array.prototype.slice.call(
+        areaGuru.querySelectorAll('article, .card, .script-card, .chat-box, .template-card')
+      );
+
+      kartuList.forEach(function (kartu) {
+        var teksKartu = (kartu.innerText || '').trim();
+        var punyaContohPesan = /Bu\/Pak|Nama Guru|Wali Kelas|Permisi|Siang|Selamat pagi|Selamat sore|Assalamu'alaikum/i.test(teksKartu);
+        if (!punyaContohPesan) return;
+
+        var kotakKutipan = Array.prototype.slice.call(kartu.querySelectorAll('blockquote, div, p')).find(function (el) {
+          var t = (el.innerText || '').trim();
+          return (t.indexOf('"') === 0 || t.indexOf('“') === 0 || /Bu\/Pak \[Nama Guru\]/i.test(t)) && t.length >= 40 && t.length <= 900;
+        });
+
+        var targetWadah = kotakKutipan || kartu;
+        if (targetWadah.querySelector('.ruangortu-copy-btn')) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'ruangortu-copy-wrap';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ruangortu-copy-btn';
+        btn.textContent = 'Salin Pesan';
+
+        btn.addEventListener('click', function () {
+          var sumber = kotakKutipan ? (kotakKutipan.innerText || kotakKutipan.textContent || '') : teksKartu;
+          var bersih = sumber
+            .replace(/Salin Pesan/gi, '')
+            .replace(/Tersalin\s*✓?/gi, '')
+            .replace(/^["“]+|["”]+$/g, '')
+            .trim();
+
+          salinKeClipboard(bersih, function () {
+            var labelLama = btn.textContent;
+            btn.textContent = 'Tersalin ✓';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = labelLama;
+              btn.classList.remove('copied');
+            }, 1800);
+          });
+        });
+
+        wrap.appendChild(btn);
+        targetWadah.appendChild(wrap);
+      });
+    }
+
+    function aktifkanCatatanPribadi() {
+      var areaGuru = document.getElementById('komunikasi-guru') || document.body;
+      var kandidat = Array.prototype.slice.call(areaGuru.querySelectorAll('p, div, span, small'));
+
+      var targetCatatan = kandidat.filter(function (el) {
         if (el.dataset.catatanAktif === '1') return false;
         if (el.querySelector('textarea, input, button')) return false;
         var teks = (el.innerText || '').trim();
@@ -581,14 +682,19 @@
       });
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', aktifkanCatatanBiarEnakDidengar);
-    } else {
-      aktifkanCatatanBiarEnakDidengar();
+    function jalankanSemua() {
+      aktifkanSalinPesan();
+      aktifkanCatatanPribadi();
     }
-    setTimeout(aktifkanCatatanBiarEnakDidengar, 450);
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', jalankanSemua);
+    } else {
+      jalankanSemua();
+    }
+    setTimeout(jalankanSemua, 450);
   })();
-</script>    
+</script>           
 </body>
 </html>
 
