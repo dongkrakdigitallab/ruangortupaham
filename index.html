@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Ortu Paham — Pantauan Belajar Mingguan & Aksi 15 Menit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F3F7F7;
+      --bg-header-card: #EBF2F2;
+      --bg-white: #FFFFFF;
+      --bg-note: #EEF4F4;
+      --bg-teal-soft: #E1ECEC;
+      --bg-teal-card: #EBF3F3;
+
+      --text-main: #163339;
+      --text-muted: #526B70;
+      --brand-dark: #163339;
+      --brand-dark-hover: #0F2529;
+      --brand-accent: #5C8A8E;
+      --border-soft: #D5E2E3;
+
+      --green-bg: #E0F1ED;
+      --green-text: #1A564B;
+      --green-border: #B9DDD5;
+
+      --amber-bg: #FDF2D6;
+      --amber-text: #7A5410;
+      --amber-border: #F5DF9E;
+
+      --coral-bg: #FDE5E1;
+      --coral-text: #8B2E22;
+      --coral-border: #F6C3BA;
+
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-soft: 0 4px 20px rgba(22, 51, 57, 0.05);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 16px 14px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .app-header {
+      background-color: var(--bg-header-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .brand-domain {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--brand-dark);
+      margin-top: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .header-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .header-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+    }
+
+    .header-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-profile {
+      background-color: var(--bg-header-card);
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-subnote {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #C5D6D8;
+      background-color: var(--bg-white);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px rgba(92, 138, 142, 0.18);
+    }
+
+    .observation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .observation-item {
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #D8E5E6;
+    }
+
+    .observation-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .observation-question {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .observation-hint {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      display: block;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-option {
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #D3E1E2;
+      background-color: #F7FAFA;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .pill-option:hover {
+      border-color: var(--brand-accent);
+      background-color: #EDF4F4;
+    }
+
+    .pill-option.active-green {
+      background-color: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+      box-shadow: 0 2px 6px rgba(26, 86, 75, 0.1);
+    }
+
+    .pill-option.active-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+      box-shadow: 0 2px 6px rgba(122, 84, 16, 0.1);
+    }
+
+    .pill-option.active-coral {
+      background-color: var(--coral-bg);
+      color: var(--coral-text);
+      border-color: var(--coral-border);
+      box-shadow: 0 2px 6px rgba(139, 46, 34, 0.1);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      background-color: var(--bg-note);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .note-box label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .note-helper {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #C5D6D8;
+      background-color: #FAFCFC;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      background-color: #FFFFFF;
+    }
+
+    .btn-primary {
+      margin-top: 18px;
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      background-color: var(--brand-dark);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-dark-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .save-feedback {
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--green-text);
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .summary-item {
+      background-color: #F9FCFC;
+      border: 1px solid #E2ECEC;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .summary-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .badge-green {
+      background-color: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-amber {
+      background-color: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-coral {
+      background-color: var(--coral-bg);
+      color: var(--coral-text);
+      border: 1px solid var(--coral-border);
+    }
+
+    .card-action {
+      background-color: var(--bg-teal-card);
+      border: 1.5px solid #BDD1D3;
+      padding: 24px 22px;
+    }
+
+    .action-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .action-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .action-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+    }
+
+    .action-category-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--brand-dark);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background-color: #DCE9EA;
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-dark);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .mode-btn.active {
+      background-color: var(--brand-dark);
+      color: #FFFFFF;
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #C9DCDE;
+    }
+
+    .cat-tab {
+      border: 1px solid #B7CED0;
+      background-color: #FFFFFF;
+      color: var(--brand-dark);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .cat-tab.active {
+      background-color: var(--brand-dark);
+      color: #FFFFFF;
+      border-color: var(--brand-dark);
+    }
+
+    .focus-banner {
+      background-color: #FFFFFF;
+      border: 1px solid #C9DCDE;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .focus-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--brand-accent);
+      margin-bottom: 4px;
+    }
+
+    .focus-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .focus-reason {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .step-card {
+      background-color: #FFFFFF;
+      border: 1px solid #D3E2E4;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      width: fit-content;
+      background-color: var(--bg-teal-soft);
+      color: var(--brand-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .step-desc {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      line-height: 1.62;
+    }
+
+    .quote-box {
+      background-color: #F7FBFB;
+      border-left: 4px solid var(--brand-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 15px 18px;
+    }
+
+    .quote-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-dark);
+      margin-bottom: 5px;
+    }
+
+    .quote-text {
+      font-size: 0.94rem;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.62;
+    }
+
+    .history-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      border: 1px solid #C8D9DA;
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background-color: #E3EEEE;
+      color: var(--text-main);
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-card {
+      background-color: #F9FCFC;
+      border: 1px solid #DFECEC;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .history-meta {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .history-date {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .history-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .history-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background-color: var(--bg-note);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      line-height: 1.55;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 10px 14px 6px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: 15px 16px;
+      }
+
+      .header-title {
+        font-size: 1.05rem;
+      }
+
+      .header-subtitle {
+        font-size: 0.79rem;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card, .card-action {
+        padding: 18px 16px;
+      }
+
+      .action-category-title {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand-logo-wrap">
+        <div class="brand-icon" aria-label="Logo ruangortupaham.id">
+          <svg width="42" height="42" viewBox="0 0 120 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 4C53.5 11.5 53.5 21 60 28C66.5 21 66.5 11.5 60 4Z" stroke="#5C8A8E" stroke-width="5.2" stroke-linejoin="round"/>
+            <path d="M36 14C36.5 23.5 43.5 30.5 54 32.5C53.5 22.5 47 15.5 36 14Z" stroke="#5C8A8E" stroke-width="5.2" stroke-linejoin="round"/>
+            <path d="M84 14C73 15.5 66.5 22.5 66 32.5C76.5 30.5 83.5 23.5 84 14Z" stroke="#5C8A8E" stroke-width="5.2" stroke-linejoin="round"/>
+
+            <path d="M26 34C39.5 34 51.5 37.5 60 44C68.5 37.5 80.5 34 94 34V66C80.5 66 68.5 69.5 60 76C51.5 69.5 39.5 66 26 66V34Z" stroke="#163339" stroke-width="5.4" stroke-linejoin="round"/>
+            <line x1="60" y1="44" x2="60" y2="76" stroke="#163339" stroke-width="5.4" stroke-linecap="round"/>
+
+            <path d="M26 40H19V72C35 72 49 76 60 85C71 76 85 72 101 72V40H94" stroke="#163339" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <path d="M19 79C36 79 50 86 58 98C59.2 102.5 60 106.5 60 108C37 106 19 92 19 79Z" fill="#163339"/>
+            <path d="M101 79C84 79 70 86 62 98C60.8 102.5 60 106.5 60 108C83 106 101 92 101 79Z" fill="#163339"/>
+          </svg>
+        </div>
+        <span class="brand-domain">ruangortupaham.id</span>
+      </div>
+      <div class="header-text">
+        <h1 class="header-title">RUANG ORTU PAHAM</h1>
+        <p class="header-subtitle">Pantauan Belajar Mingguan & Aksi 15 Menit • 5 Menit Mengamati. 15 Menit Mendampingi. • SD Kelas 3–6</p>
+      </div>
+    </header>
+
+    <section class="card card-profile" aria-label="Profil Anak">
+      <div class="section-label">Profil Pendampingan</div>
+      <p class="section-subnote">Lengkapi identitas belajar anak agar rekomendasi kalimat dan catatan mingguan terasa lebih personal.</p>
+      <div class="profile-grid">
+        <div class="field-group">
+          <label for="childName">Nama Anak</label>
+          <input type="text" id="childName" class="input-control" value="" placeholder="Contoh: Akbar" />
+        </div>
+        <div class="field-group">
+          <label for="childGrade">Kelas</label>
+          <select id="childGrade" class="input-control">
+            <option value="Kelas 3 SD">Kelas 3 SD</option>
+            <option value="Kelas 4 SD" selected>Kelas 4 SD</option>
+            <option value="Kelas 5 SD">Kelas 5 SD</option>
+            <option value="Kelas 6 SD">Kelas 6 SD</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="weekNumber">Minggu Ke-</label>
+          <input type="number" id="weekNumber" class="input-control" min="1" max="52" value="1" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Pantauan Belajar Mingguan">
+      <div class="section-label">5 Menit Mengamati • Pantauan Belajar Mingguan</div>
+      <p class="section-subnote">Luangkan waktu singkat di akhir pekan untuk memilih kondisi yang paling menggambarkan keseharian anak selama 7 hari terakhir—tanpa perlu menilai terlalu rumit.</p>
+      <div class="observation-list" id="observationContainer"></div>
+
+      <div class="note-box">
+        <label for="parentNote">5. Catatan Orang Tua</label>
+        <p class="note-helper">Catat pola kecil yang terlihat di rumah—misalnya jam belajar paling nyaman, pemicu lelah, atau cara yang paling membuatnya mau mulai.</p>
+        <textarea
+          id="parentNote"
+          class="note-textarea"
+          placeholder="Tulis pengamatan singkat minggu ini... Misalnya: lebih cepat paham kalau pakai contoh benda nyata, tapi mulai lelah kalau belajar terlalu malam."
+        ></textarea>
+      </div>
+
+      <button type="button" class="btn-primary" id="saveObservationBtn">
+        <span>Simpan Pantauan Minggu Ini</span>
+      </button>
+      <div class="save-feedback" id="saveFeedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-label="Ringkasan Kondisi Minggu Ini">
+      <div class="section-label">Ringkasan Kondisi Minggu Ini</div>
+      <p class="section-subnote">Peta cepat dari 4 aspek pantauan minggu ini untuk membantu orang tua melihat area yang sudah berjalan lancar dan mana yang perlu ditemani lebih dekat.</p>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
+    <section class="card card-action" aria-label="Aksi 15 Menit">
+      <div class="action-header">
+        <div class="action-title-group">
+          <span class="action-eyebrow" id="actionModeEyebrow">Rekomendasi Otomatis Minggu Ini</span>
+          <h2 class="action-category-title" id="actionTitle">AKSI 15 MENIT • Kemandirian</h2>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Mode Tampilan Panduan">
+          <button type="button" class="mode-btn active" id="btnModeAuto">Otomatis Pantauan</button>
+          <button type="button" class="mode-btn" id="btnModeAll">Semua Panduan</button>
+        </div>
+      </div>
+
+      <div class="category-tabs hidden" id="categoryTabs"></div>
+
+      <div class="focus-banner">
+        <div class="focus-label">Fokus Pendampingan Minggu Ini</div>
+        <div class="focus-text" id="actionFocus"></div>
+        <p class="focus-reason" id="actionReason"></p>
+      </div>
+
+      <div class="steps-stack" id="actionSteps"></div>
+
+      <div class="quote-box">
+        <div class="quote-label">Kalimat Pendampingan yang Menenangkan</div>
+        <p class="quote-text" id="actionQuote"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Riwayat Mingguan">
+      <div class="section-label">
+        <span>Riwayat Mingguan</span>
+        <div class="history-header-actions">
+          <button type="button" class="btn-ghost" id="resetHistoryBtn">Hapus Riwayat</button>
+        </div>
+      </div>
+      <p class="section-subnote">Jejak pantauan mingguan tersimpan di perangkat ini agar orang tua bisa melihat perjalanan belajar anak dari pekan ke pekan.</p>
+      <div class="history-list" id="historyList"></div>
+    </section>
+
+    <footer class="app-footer">ruangortupaham.id</footer>
+  </div>
+
+  <script>
+    const PANDUAN_DATABASE = {
+      Membaca: {
+        fokus: "Membaca lancar & memahami makna bacaan",
+        alasan: "Dipilih karena pemahaman bacaan anak minggu ini masih perlu ditemani agar lebih tenang menangkap kata dan makna kalimat.",
+        langkah1: "Pilih 1 paragraf pendek dari buku bacaan anak atau buku pelajaran yang ia sukai, lalu minta ia menunjuk kata demi kata sambil membaca bersuara dengan tempo santai.",
+        langkah2: "Saat anak terbata-bata atau salah di satu kata, beri jeda 3 detik dulu sebelum membantu; pecah kata panjang menjadi suku kata lalu minta ia mengulanginya bersama-sama.",
+        langkah3: "Minta anak menceritakan kembali isi paragraf tadi dengan bahasanya sendiri dalam 2–3 kalimat singkat tanpa membaca ulang teks, lalu beri apresiasi atas usahanya.",
+        kalimat: "Pelan-pelan saja, nggak perlu buru-buru—kalau ada kata yang bikin bingung, kita baca bareng dan tebak artinya dari kalimat di sekitarnya."
+      },
+      Berhitung: {
+        fokus: "Memahami konsep hitungan & logika soal",
+        alasan: "Dipilih karena pemahaman materi hitungan masih terasa ragu atau perlu bantuan agar anak paham alurnya, bukan sekadar menghafal rumus.",
+        langkah1: "Siapkan 2–3 soal hitungan sederhana sesuai materi kelasnya (atau gunakan benda kecil di rumah seperti sendok, kancing, atau stik) untuk memvisualkan angka secara nyata.",
+        langkah2: "Minta anak menjelaskan langkah pertama yang harus dikerjakan sebelum menghitung—fokus pada \"kenapa pakai cara ini\", bukan sekadar mengejar jawaban cepat.",
+        langkah3: "Beri 1 soal latihan serupa dengan angka berbeda dan biarkan ia menyelesaikannya sendiri; jika macet, beri pertanyaan pancingan kecil saja agar ia tetap memimpin prosesnya.",
+        kalimat: "Coba ceritakan dulu maksud soalnya pakai kata-katamu sendiri, nanti kita susun langkahnya bareng-bareng."
+      },
+      Instruksi: {
+        fokus: "Menyelesaikan tugas & mengikuti arahan bertahap",
+        alasan: "Dipilih karena kondisi tugas sekolah sedang menumpuk sehingga anak butuh memecah beban pekerjaan menjadi langkah-langkah kecil yang jelas.",
+        langkah1: "Kumpulkan semua tugas/PR yang ada di satu tempat, lalu pilih 1 tugas paling ringan atau paling dekat tenggatnya untuk dikerjakan lebih dulu agar beban pikiran turun.",
+        langkah2: "Ubah perintah tugas menjadi 2–3 langkah kecil yang jelas (misalnya: baca soal, coret kata kunci, lalu tulis jawaban) dan tulis di kertas kecil supaya mudah diikuti.",
+        langkah3: "Pasang timer 5 menit untuk menyelesaikan 1 langkah kecil tersebut; setelah bunyi, beri jeda napas sebentar sebelum lanjut ke langkah berikutnya tanpa terburu-buru.",
+        kalimat: "Kita kerjakan satu per satu saja ya, mulai dari bagian yang paling gampang dulu biar nggak terasa numpuk."
+      },
+      Konsentrasi: {
+        fokus: "Menjaga fokus belajar & mengurangi distraksi",
+        alasan: "Dipilih karena suasana belajar anak menunjukkan tanda menghindar sehingga langkah awal terbaik adalah menata lingkungan dan durasi fokus pendek.",
+        langkah1: "Rapikan meja belajar dari mainan, gawai, atau barang yang tidak dipakai, lalu siapkan hanya buku dan alat tulis yang dibutuhkan untuk 1 sesi singkat.",
+        langkah2: "Sepakati waktu fokus pendek selama 5 menit tanpa pindah-pindah aktivitas atau melihat layar, lalu beri tanda centang kecil saat satu putaran fokus selesai.",
+        langkah3: "Jika perhatian anak mulai buyar atau terlihat menghindar, tarik kembali dengan pertanyaan ringan atau alihkan posisi duduk/pencahayaan tanpa nada menyalahkan.",
+        kalimat: "Kita fokus 5 menit saja dulu ya, habis itu boleh istirahat sebentar sebelum lanjut lagi."
+      },
+      Kemandirian: {
+        fokus: "Membiasakan inisiatif & tanggung jawab belajar",
+        alasan: "Dipilih karena kondisi dasar anak sudah cukup kondusif sehingga fokus terbaik minggu ini adalah menumbuhkan inisiatif dan kepercayaan diri saat belajar.",
+        langkah1: "Tanyakan kepada anak bagian mana dari jadwal atau tugas belajar hari ini yang ingin ia mulai duluan dan bagaimana ia akan menyiapkan perlengkapannya sendiri.",
+        langkah2: "Biarkan anak mencoba mengerjakan bagian yang sudah ia pahami sendiri terlebih dahulu; orang tua cukup duduk mendampingi tanpa langsung mengambil alih pensil atau buku.",
+        langkah3: "Setelah selesai, minta anak mengecek ulang pekerjaannya sendiri dan menyebutkan 1 hal yang sudah berjalan baik hari ini sebagai bekal percaya diri di pekan berikutnya.",
+        kalimat: "Kamu sudah mulai bisa ngatur langkahmu sendiri—kalau butuh bantuan di bagian tertentu, bilang saja ya?"
+      }
+    };
+
+    const OBSERVATION_QUESTIONS = [
+      {
+        id: "tugas",
+        title: "1. Kondisi Tugas Sekolah",
+        hint: "Bagaimana alur PR dan tugas sekolah anak selama seminggu terakhir—apakah tuntas sendiri, perlu diingatkan, atau mulai menumpuk?",
+        options: [
+          { label: "Selesai Mandiri", tone: "green" },
+          { label: "Perlu Diingatkan", tone: "amber" },
+          { label: "Menumpuk", tone: "coral" }
+        ]
+      },
+      {
+        id: "materi",
+        title: "2. Pemahaman Materi",
+        hint: "Saat mengerjakan latihan hitungan atau konsep pelajaran baru, seberapa yakin anak memahami cara mengerjakannya?",
+        options: [
+          { label: "Paham", tone: "green" },
+          { label: "Agak Ragu", tone: "amber" },
+          { label: "Perlu Bantuan", tone: "coral" }
+        ]
+      },
+      {
+        id: "bacaan",
+        title: "3. Pemahaman Bacaan",
+        hint: "Saat membaca soal cerita atau paragraf pendek di buku, bagaimana kelancaran dan pemahaman maknanya?",
+        options: [
+          { label: "Lancar & Paham", tone: "green" },
+          { label: "Perlu Bantuan", tone: "amber" },
+          { label: "Macet", tone: "coral" }
+        ]
+      },
+      {
+        id: "suasana",
+        title: "4. Suasana Belajar",
+        hint: "Bagaimana sikap, ketenangan, dan kesiapan anak ketika mulai duduk belajar di rumah?",
+        options: [
+          { label: "Tenang & Fokus", tone: "green" },
+          { label: "Perlu Arahan", tone: "amber" },
+          { label: "Menghindar", tone: "coral" }
+        ]
+      }
+    ];
+
+    const SUMMARY_DESCRIPTIONS = {
+      tugas: {
+        "Selesai Mandiri": "Tugas terkelola dengan baik dan selesai tanpa perlu didorong terus-menerus.",
+        "Perlu Diingatkan": "Tugas bisa diselesaikan, namun masih butuh pengingat waktu atau langkah awal dari orang tua.",
+        "Menumpuk": "Tugas tertunda dan berpotensi memicu rasa tertekan; perlu dipilah dari yang paling ringan."
+      },
+      materi: {
+        "Paham": "Konsep pelajaran cukup dikuasai untuk latihan dasar di rumah.",
+        "Agak Ragu": "Sudah mulai menangkap alur, tapi masih goyah saat variasi soal berubah.",
+        "Perlu Bantuan": "Membutuhkan pendampingan pelan lewat contoh nyata atau penjelasan langkah demi langkah."
+      },
+      bacaan: {
+        "Lancar & Paham": "Mampu membaca teks pendek/soal cerita dan menangkap maksud utamanya.",
+        "Perlu Bantuan": "Masih perlu ditemani saat menemukan kata baru atau kalimat yang agak panjang.",
+        "Macet": "Sering tersendat saat membaca atau kesulitan menyimpulkan isi bacaan."
+      },
+      suasana: {
+        "Tenang & Fokus": "Emosi dan perhatian cukup stabil untuk memulai sesi belajar singkat.",
+        "Perlu Arahan": "Butuh bantuan menata meja, target singkat, atau arahan awal sebelum fokus.",
+        "Menghindar": "Cenderung menunda atau menjauh saat diajak belajar; perlu pendekatan yang lebih santai."
+      }
+    };
+
+    const STORAGE_KEY_CURRENT = "rop_pantauan_current_v5";
+    const STORAGE_KEY_HISTORY = "rop_pantauan_history_v5";
+
+    const DEFAULT_CURRENT = {
+      childName: "",
+      childGrade: "Kelas 4 SD",
+      weekNumber: 1,
+      answers: {
+        tugas: "Perlu Diingatkan",
+        materi: "Agak Ragu",
+        bacaan: "Lancar & Paham",
+        suasana: "Tenang & Fokus"
+      },
+      note: ""
+    };
+
+    const DEFAULT_HISTORY = [];
+
+    let state = loadCurrentState();
+    let historyData = loadHistoryState();
+    let viewMode = "auto";
+    let manualSelectedCategory = "Membaca";
+
+    function loadCurrentState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CURRENT);
+        return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_CURRENT));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_CURRENT));
+      }
+    }
+
+    function saveCurrentState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function loadHistoryState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_HISTORY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveHistoryState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(historyData));
+      } catch (e) {}
+    }
+
+    function determineRecommendedCategory(answers) {
+      if (answers.bacaan === "Perlu Bantuan" || answers.bacaan === "Macet") {
+        return "Membaca";
+      }
+      if (answers.materi === "Agak Ragu" || answers.materi === "Perlu Bantuan") {
+        return "Berhitung";
+      }
+      if (answers.tugas === "Menumpuk") {
+        return "Instruksi";
+      }
+      if (answers.suasana === "Menghindar") {
+        return "Konsentrasi";
+      }
+      return "Kemandirian";
+    }
+
+    function getToneByLabel(label) {
+      const greenLabels = ["Selesai Mandiri", "Paham", "Lancar & Paham", "Tenang & Fokus"];
+      const amberLabels = ["Perlu Diingatkan", "Agak Ragu", "Perlu Bantuan", "Perlu Arahan"];
+      if (greenLabels.includes(label)) return "green";
+      if (amberLabels.includes(label)) return "amber";
+      return "coral";
+    }
+
+    function renderSummary() {
+      const { tugas, materi, bacaan, suasana } = state.answers;
+
+      const indicators = [
+        {
+          key: "tugas",
+          name: "Tugas Sekolah (Instruksi)",
+          value: tugas,
+          tone: getToneByLabel(tugas),
+          caption: SUMMARY_DESCRIPTIONS.tugas[tugas] || ""
+        },
+        {
+          key: "materi",
+          name: "Pemahaman Materi (Berhitung)",
+          value: materi,
+          tone: getToneByLabel(materi),
+          caption: SUMMARY_DESCRIPTIONS.materi[materi] || ""
+        },
+        {
+          key: "bacaan",
+          name: "Pemahaman Bacaan (Membaca)",
+          value: bacaan,
+          tone: getToneByLabel(bacaan),
+          caption: SUMMARY_DESCRIPTIONS.bacaan[bacaan] || ""
+        },
+        {
+          key: "suasana",
+          name: "Suasana Belajar (Fokus & Sikap)",
+          value: suasana,
+          tone: getToneByLabel(suasana),
+          caption: SUMMARY_DESCRIPTIONS.suasana[suasana] || ""
+        }
+      ];
+
+      const grid = document.getElementById("summaryGrid");
+      grid.innerHTML = indicators
+        .map(
+          (item) => `
+          <div class="summary-item">
+            <span class="summary-name">${item.name}</span>
+            <span class="badge badge-${item.tone}">${item.value}</span>
+            <p class="summary-caption">${item.caption}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderObservation() {
+      const container = document.getElementById("observationContainer");
+      container.innerHTML = OBSERVATION_QUESTIONS.map((q) => {
+        const selectedVal = state.answers[q.id];
+        const buttonsHtml = q.options
+          .map((opt) => {
+            const isSelected = selectedVal === opt.label;
+            const activeClass = isSelected ? `active-${opt.tone}` : "";
+            return `
+              <button
+                type="button"
+                class="pill-option ${activeClass}"
+                data-qid="${q.id}"
+                data-val="${opt.label}"
+              >
+                ${opt.label}
+              </button>
+            `;
+          })
+          .join("");
+
+        return `
+          <div class="observation-item">
+            <div class="observation-question">
+              ${q.title}
+              <span class="observation-hint">${q.hint}</span>
+            </div>
+            <div class="pill-group">${buttonsHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".pill-option").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qid");
+          const val = btn.getAttribute("data-val");
+          state.answers[qid] = val;
+          saveCurrentState();
+          renderObservation();
+          renderSummary();
+          renderActionCard();
+        });
+      });
+    }
+
+    function renderActionCard() {
+      const autoCategory = determineRecommendedCategory(state.answers);
+      const activeCategory = viewMode === "auto" ? autoCategory : manualSelectedCategory;
+      const guide = PANDUAN_DATABASE[activeCategory] || PANDUAN_DATABASE.Kemandirian;
+      const childLabel = state.childName.trim() || "anak";
+
+      const eyebrowEl = document.getElementById("actionModeEyebrow");
+      const titleEl = document.getElementById("actionTitle");
+      const tabsEl = document.getElementById("categoryTabs");
+      const focusEl = document.getElementById("actionFocus");
+      const reasonEl = document.getElementById("actionReason");
+      const stepsEl = document.getElementById("actionSteps");
+      const quoteEl = document.getElementById("actionQuote");
+
+      eyebrowEl.textContent =
+        viewMode === "auto"
+          ? `Rekomendasi Otomatis Minggu Ini • Pendampingan untuk ${childLabel}`
+          : "Jelajahi Semua Panduan 15 Menit";
+
+      titleEl.textContent = `AKSI 15 MENIT • ${activeCategory}`;
+
+      if (viewMode === "all") {
+        tabsEl.classList.remove("hidden");
+        const categories = Object.keys(PANDUAN_DATABASE);
+        tabsEl.innerHTML = categories
+          .map((cat) => {
+            const isActive = cat === manualSelectedCategory;
+            return `
+              <button
+                type="button"
+                class="cat-tab ${isActive ? "active" : ""}"
+                data-cat="${cat}"
+              >
+                ${cat}
+              </button>
+            `;
+          })
+          .join("");
+
+        tabsEl.querySelectorAll(".cat-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            manualSelectedCategory = tab.getAttribute("data-cat");
+            renderActionCard();
+          });
+        });
+      } else {
+        tabsEl.classList.add("hidden");
+      }
+
+      focusEl.textContent = guide.fokus;
+      reasonEl.textContent =
+        viewMode === "auto"
+          ? guide.alasan
+          : `Anda sedang membuka panduan kategori ${activeCategory} secara manual.`;
+
+      const steps = [
+        { label: "Menit 1–5 • Mulai Ringan & Bangun Rasa Aman", text: guide.langkah1 },
+        { label: "Menit 6–10 • Dampingi Bertahap Tanpa Mengambil Alih", text: guide.langkah2 },
+        { label: "Menit 11–15 • Coba Sendiri & Tutup dengan Refleksi Singkat", text: guide.langkah3 }
+      ];
+
+      stepsEl.innerHTML = steps
+        .map(
+          (step) => `
+          <div class="step-card">
+            <span class="step-badge">${step.label}</span>
+            <p class="step-desc">${step.text}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      quoteEl.textContent = guide.kalimat;
+    }
+
+    function renderHistory() {
+      const listEl = document.getElementById("historyList");
+      if (!historyData.length) {
+        listEl.innerHTML = `<p class="history-note">Belum ada riwayat tersimpan. Klik "Simpan Pantauan Minggu Ini" untuk mencatat pantauan pekan ini.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = historyData
+        .map((item) => {
+          const ans = item.answers || {};
+          const badges = [
+            { label: `Tugas: ${ans.tugas || "-"}`, tone: getToneByLabel(ans.tugas) },
+            { label: `Materi: ${ans.materi || "-"}`, tone: getToneByLabel(ans.materi) },
+            { label: `Bacaan: ${ans.bacaan || "-"}`, tone: getToneByLabel(ans.bacaan) },
+            { label: `Suasana: ${ans.suasana || "-"}`, tone: getToneByLabel(ans.suasana) }
+          ];
+
+          return `
+            <article class="history-card">
+              <div class="history-top">
+                <span class="history-meta">${item.childName || "Anak"} • ${item.childGrade || ""} • Minggu Ke-${item.weekNumber || "-"}</span>
+                <span class="history-date">${item.date || ""} • Fokus Aksi: <strong>${item.recommendedCategory || "-"}</strong></span>
+              </div>
+              <div class="history-badges">
+                ${badges.map((b) => `<span class="badge badge-${b.tone}">${b.label}</span>`).join("")}
+              </div>
+              ${item.note ? `<div class="history-note">"${item.note}"</div>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function bindEvents() {
+      const nameInput = document.getElementById("childName");
+      const gradeSelect = document.getElementById("childGrade");
+      const weekInput = document.getElementById("weekNumber");
+      const noteTextarea = document.getElementById("parentNote");
+      const saveBtn = document.getElementById("saveObservationBtn");
+      const feedbackEl = document.getElementById("saveFeedback");
+      const btnModeAuto = document.getElementById("btnModeAuto");
+      const btnModeAll = document.getElementById("btnModeAll");
+      const resetHistoryBtn = document.getElementById("resetHistoryBtn");
+
+      nameInput.value = state.childName || "";
+      gradeSelect.value = state.childGrade || "Kelas 4 SD";
+      weekInput.value = state.weekNumber || 1;
+      noteTextarea.value = state.note || "";
+
+      nameInput.addEventListener("input", (e) => {
+        state.childName = e.target.value;
+        saveCurrentState();
+        renderActionCard();
+      });
+
+      gradeSelect.addEventListener("change", (e) => {
+        state.childGrade = e.target.value;
+        saveCurrentState();
+      });
+
+      weekInput.addEventListener("change", (e) => {
+        const val = Math.max(1, Math.min(52, parseInt(e.target.value, 10) || 1));
+        e.target.value = val;
+        state.weekNumber = val;
+        saveCurrentState();
+      });
+
+      noteTextarea.addEventListener("input", (e) => {
+        state.note = e.target.value;
+        saveCurrentState();
+      });
+
+      saveBtn.addEventListener("click", () => {
+        const rec = determineRecommendedCategory(state.answers);
+        const nowStr = new Date().toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        });
+
+        const savedWeek = state.weekNumber;
+        const entry = {
+          id: "week-" + Date.now(),
+          date: nowStr,
+          childName: state.childName.trim() || "Anak",
+          childGrade: state.childGrade,
+          weekNumber: savedWeek,
+          answers: { ...state.answers },
+          recommendedCategory: rec,
+          note: state.note.trim()
+        };
+
+        historyData.unshift(entry);
+        saveHistoryState();
+        renderHistory();
+
+        if (savedWeek < 52) {
+          state.weekNumber = savedWeek + 1;
+          weekInput.value = state.weekNumber;
+          saveCurrentState();
+        }
+
+        feedbackEl.textContent = `Pantauan Minggu Ke-${savedWeek} tersimpan • Rekomendasi minggu ini: Aksi 15 Menit (${rec}).`;
+        setTimeout(() => {
+          feedbackEl.textContent = "";
+        }, 4500);
+      });
+
+      btnModeAuto.addEventListener("click", () => {
+        viewMode = "auto";
+        btnModeAuto.classList.add("active");
+        btnModeAll.classList.remove("active");
+        renderActionCard();
+      });
+
+      btnModeAll.addEventListener("click", () => {
+        viewMode = "all";
+        manualSelectedCategory = determineRecommendedCategory(state.answers);
+        btnModeAll.classList.add("active");
+        btnModeAuto.classList.remove("active");
+        renderActionCard();
+      });
+
+      resetHistoryBtn.addEventListener("click", () => {
+        historyData = [];
+        saveHistoryState();
+        renderHistory();
+      });
+    }
+
+    renderObservation();
+    renderSummary();
+    renderActionCard();
+    renderHistory();
+    bindEvents();
+  </script>
+</body>
+</html>
