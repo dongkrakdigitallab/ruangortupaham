@@ -502,102 +502,91 @@
   }
 </style>
 
- <script>
+<style>
+  .ruangortu-catatan-box {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ruangortu-catatan-input {
+    width: 100%;
+    min-height: 62px;
+    padding: 9px 12px;
+    border: 1px solid #C6D8D8;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #163339;
+    font-family: inherit;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+
+  .ruangortu-catatan-input:focus {
+    outline: none;
+    border-color: #2B6E6B;
+    box-shadow: 0 0 0 2px rgba(43, 110, 107, 0.14);
+  }
+
+  .ruangortu-catatan-status {
+    font-size: 0.72rem;
+    color: #526B70;
+    text-align: right;
+  }
+</style>
+<script>
   (function () {
-    function salinKeClipboard(teks, saatBerhasil) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(teks).then(saatBerhasil).catch(function () {
-          salinFallback(teks, saatBerhasil);
-        });
-      } else {
-        salinFallback(teks, saatBerhasil);
-      }
-    }
+    function aktifkanCatatanBiarEnakDidengar() {
+      var areaGuru = document.getElementById('komunikasi-guru') || document.body;
+      var semuaElemen = Array.prototype.slice.call(areaGuru.querySelectorAll('p, div, span, small'));
 
-    function salinFallback(teks, saatBerhasil) {
-      var area = document.createElement('textarea');
-      area.value = teks;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.top = '0';
-      area.style.left = '-9999px';
-      document.body.appendChild(area);
-      area.focus();
-      area.select();
-      try {
-        document.execCommand('copy');
-        if (saatBerhasil) saatBerhasil();
-      } catch (e) {}
-      document.body.removeChild(area);
-    }
-
-    function jalankanPasangTombol() {
-      var semuaBagian = Array.prototype.slice.call(document.querySelectorAll('section, div, article'));
-      var areaGuru = semuaBagian.find(function (el) {
-        var judul = (el.querySelector('h2, h3, .section-title, .section-eyebrow, .section-label') || {}).innerText || '';
-        return /guru|wali kelas|obrolan|chat|komunikasi/i.test(judul);
-      }) || document.body;
-
-      var kandidatKartu = Array.prototype.slice.call(
-        areaGuru.querySelectorAll('article, .card, .script-card, .chat-box, .template-card, .tip-box, .step-item, blockquote, .box, div')
-      ).filter(function (el) {
-        if (el === areaGuru || el.classList.contains('container')) return false;
+      var targetCatatan = semuaElemen.filter(function (el) {
+        if (el.dataset.catatanAktif === '1') return false;
+        if (el.querySelector('textarea, input, button')) return false;
         var teks = (el.innerText || '').trim();
-        var punyaSubKartu = el.querySelector('article, .card, .script-card, .chat-box, .template-card, blockquote');
-        return !punyaSubKartu && teks.length >= 60 && !el.querySelector('.ruangortu-copy-btn');
+        return /^Biar enak didengar\s*:/i.test(teks) && teks.length < 320;
       });
 
-      kandidatKartu.forEach(function (kartu) {
+      targetCatatan.forEach(function (el, idx) {
+        el.dataset.catatanAktif = '1';
+
+        var storageKey = 'ruangortu_catatan_guru_' + idx;
         var wadah = document.createElement('div');
-        wadah.style.marginTop = '10px';
-        wadah.style.display = 'flex';
-        wadah.style.justifyContent = 'flex-end';
+        wadah.className = 'ruangortu-catatan-box';
 
-        var tombol = document.createElement('button');
-        tombol.type = 'button';
-        tombol.className = 'ruangortu-copy-btn';
-        tombol.textContent = 'Salin Pesan';
-        tombol.style.backgroundColor = '#163339';
-        tombol.style.color = '#FFFFFF';
-        tombol.style.border = 'none';
-        tombol.style.borderRadius = '999px';
-        tombol.style.padding = '7px 14px';
-        tombol.style.fontSize = '0.78rem';
-        tombol.style.fontWeight = '700';
-        tombol.style.cursor = 'pointer';
+        var textarea = document.createElement('textarea');
+        textarea.className = 'ruangortu-catatan-input';
+        textarea.placeholder = 'Tulis catatan pribadi Anda di sini...';
+        textarea.value = localStorage.getItem(storageKey) || '';
 
-        tombol.addEventListener('click', function () {
-          var klon = kartu.cloneNode(true);
-          var tombolKlon = klon.querySelectorAll('.ruangortu-copy-btn, button');
-          tombolKlon.forEach(function (t) { t.remove(); });
-          var labelKartu = klon.querySelector('.script-label, .card-label, .badge, h3, h4');
-          if (labelKartu && labelKartu.innerText.length < 70) {
-            labelKartu.remove();
-          }
-          var isiBersih = (klon.innerText || klon.textContent || '').trim();
+        var status = document.createElement('div');
+        status.className = 'ruangortu-catatan-status';
+        status.textContent = textarea.value ? 'Catatan tersimpan' : 'Bisa diketik (otomatis tersimpan)';
 
-          salinKeClipboard(isiBersih, function () {
-            var teksLama = tombol.textContent;
-            tombol.textContent = 'Tersalin ✓';
-            tombol.style.backgroundColor = '#2B6E6B';
-            setTimeout(function () {
-              tombol.textContent = teksLama;
-              tombol.style.backgroundColor = '#163339';
-            }, 1800);
-          });
+        textarea.addEventListener('input', function () {
+          localStorage.setItem(storageKey, textarea.value);
+          status.textContent = textarea.value.trim() ? 'Catatan tersimpan ✓' : 'Bisa diketik (otomatis tersimpan)';
         });
 
-        wadah.appendChild(tombol);
-        kartu.appendChild(wadah);
+        wadah.appendChild(textarea);
+        wadah.appendChild(status);
+
+        if (el.nextSibling) {
+          el.parentNode.insertBefore(wadah, el.nextSibling);
+        } else {
+          el.parentNode.appendChild(wadah);
+        }
       });
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', jalankanPasangTombol);
+      document.addEventListener('DOMContentLoaded', aktifkanCatatanBiarEnakDidengar);
     } else {
-      jalankanPasangTombol();
+      aktifkanCatatanBiarEnakDidengar();
     }
-    setTimeout(jalankanPasangTombol, 500);
+    setTimeout(aktifkanCatatanBiarEnakDidengar, 450);
   })();
 </script>    
 </body>
