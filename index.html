@@ -73,6 +73,15 @@
       align-items: center;
       justify-content: center;
       color: var(--green-dark);
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .brand-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .brand-domain {
@@ -347,8 +356,26 @@
     <section class="top-box" aria-label="Identitas Ruang Ortu Paham">
       <div class="brand-header">
         <div class="brand-icon-col">
-          <div class="brand-icon-box" aria-hidden="true">
-            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <div class="brand-icon-box">
+            <img
+              id="brandLogoImg"
+              src="logo-ruangortupaham.png"
+              alt="Logo Ruang Ortu Paham"
+              onerror="this.style.display='none'; document.getElementById('brandLogoFallback').style.display='block';"
+            />
+            <svg
+              id="brandLogoFallback"
+              style="display:none;"
+              width="46"
+              height="46"
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path d="M24 14c-4-4.5-10-6-16-6v24c6 0 12 1.5 16 6 4-4.5 10-6 16-6V8c-6 0-12 1.5-16 6z"/>
               <path d="M24 14v24"/>
               <path d="M24 11c0-3.5-2.2-6-5.5-6 0 3.2 2 5.5 5.5 6z"/>
@@ -860,7 +887,7 @@
         if (diff < -0.15) {
           return `Perlu perhatian lebih dibanding pekan ${prevItem.week} (rata-rata skor ${prevAvg.toFixed(1)} → ${currAvg.toFixed(1)}).`;
         }
-        return `Relatif stabil dibanding pekan ${prevItem.week} (rata-rata skor ${currAvg.toFixed(1)}).`;
+        return `Relatif stabil dibanding pekan ${prevItem.week} (rata-rata skor ${prevAvg.toFixed(1)}).`;
       }
 
       function refreshChildFilter(historyList) {
