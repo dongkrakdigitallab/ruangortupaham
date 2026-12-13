@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Ortu Paham — Pantauan Belajar Anak SD Kelas 3–6</title>
+  <title>Ruang Ortu Paham — Pantauan Belajar Mingguan &amp; Aksi 15 Menit</title>
   <style>
     :root {
-      --bg-cream: #F6F2EA;
-      --bg-card: #FCFBF8;
-      --green-dark: #1E4D3B;
-      --green-sage: #4A7862;
-      --green-soft: #E8EFEA;
-      --gold-muted: #C8A96E;
+      --bg-page: #EEF3F0;
+      --bg-soft-card: #E6EFEA;
+      --bg-card: #FFFFFF;
+      --bg-cream: #F8F5EE;
+      --green-dark: #102A24;
+      --green-mid: #285245;
+      --green-sage: #4B7866;
+      --gold-muted: #C6A667;
       --gold-soft: #F7F1E3;
-      --text-main: #263238;
-      --text-muted: #5A6970;
-      --border-soft: rgba(30, 77, 59, 0.16);
-      --danger-soft: #FBEAE8;
-      --danger-text: #8A2C24;
+      --text-main: #1F2D2A;
+      --text-muted: #556661;
+      --border-light: #D5E0DA;
+      --border-input: #9AB0A6;
+      --danger-bg: #FDECEA;
+      --danger-text: #8C261D;
     }
 
     * {
@@ -27,76 +30,120 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-cream);
+      background-color: var(--bg-page);
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    .container {
-      max-width: 820px;
+    .page-wrap {
+      max-width: 760px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 16px 14px 36px;
     }
 
-    header.app-header {
-      background-color: var(--green-dark);
-      color: #FBF8F3;
-      padding: 20px;
-      border-radius: 14px;
-      border-bottom: 4px solid var(--gold-muted);
-      margin-bottom: 18px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background-color: rgba(200, 169, 110, 0.22);
-      color: #F4E6C8;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 14px;
-      color: #DCE8E2;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
+    .top-box {
+      background-color: var(--bg-soft-card);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
       padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(30, 77, 59, 0.04);
+      margin-bottom: 14px;
     }
 
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 17px;
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-icon-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 6px;
+    }
+
+    .brand-icon-box {
+      width: 88px;
+      height: 88px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--green-dark);
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
+    .brand-domain {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .brand-text-col h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--green-dark);
+      line-height: 1.2;
+    }
+
+    .brand-text-col p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .guide-prompt {
+      margin: 0 0 14px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .btn-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--green-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .section-eyebrow {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+    }
+
+    .section-lead {
+      margin: 0 0 16px;
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
     }
 
     label {
       display: block;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
-      color: var(--green-dark);
+      color: var(--text-main);
       margin-bottom: 6px;
     }
 
@@ -105,29 +152,41 @@
     select,
     textarea {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(30, 77, 59, 0.25);
-      background-color: #FFFFFF;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-input);
+      background-color: var(--bg-card);
       color: var(--text-main);
-      font-size: 14px;
+      font-size: 15px;
       font-family: inherit;
     }
 
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: #7D8F89;
+    }
+
     textarea {
-      min-height: 82px;
+      min-height: 88px;
       resize: vertical;
     }
 
-    .aspect-block {
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .aspect-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
       padding: 14px;
-      border-radius: 12px;
-      background-color: var(--bg-cream);
-      border: 1px solid var(--border-soft);
       margin-bottom: 12px;
     }
 
     .aspect-title {
+      font-size: 15px;
       font-weight: 700;
       color: var(--green-dark);
       margin-bottom: 4px;
@@ -135,25 +194,29 @@
 
     .aspect-question {
       font-size: 14px;
+      color: var(--text-muted);
       margin-bottom: 10px;
     }
 
     .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 8px;
     }
 
-    .option-pill {
+    .option-item {
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 9px 11px;
-      border-radius: 10px;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
       font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
       cursor: pointer;
+      margin: 0;
     }
 
     .btn-row {
@@ -165,10 +228,10 @@
 
     button {
       border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
+      border-radius: 12px;
+      padding: 11px 16px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
@@ -179,8 +242,9 @@
     }
 
     .btn-secondary {
-      background-color: var(--green-soft);
+      background-color: var(--bg-card);
       color: var(--green-dark);
+      border: 1px solid var(--border-input);
     }
 
     .btn-gold {
@@ -190,107 +254,135 @@
     }
 
     .btn-danger {
-      background-color: var(--danger-soft);
+      background-color: var(--danger-bg);
       color: var(--danger-text);
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 7px 12px;
       font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .status-banner {
-      display: none;
-      padding: 10px 14px;
       border-radius: 10px;
+    }
+
+    .status-note {
+      display: none;
       margin-top: 10px;
-      font-size: 13px;
-      background-color: var(--green-soft);
-      color: var(--green-dark);
-    }
-
-    .rec-item {
-      padding: 12px 14px;
-      border-left: 4px solid var(--green-sage);
-      background-color: var(--bg-cream);
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 10px;
-    }
-
-    .rec-item strong {
-      color: var(--green-dark);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .history-card {
-      padding: 14px;
+      padding: 10px 14px;
       border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background-color: #FFFFFF;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      font-size: 13px;
+      color: var(--green-dark);
+    }
+
+    .rec-box {
+      background-color: var(--bg-card);
+      border-left: 4px solid var(--green-mid);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .rec-box strong {
+      display: block;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .history-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px;
       margin-bottom: 10px;
     }
 
-    .history-meta {
-      font-size: 12px;
+    .history-head {
+      font-size: 13px;
       color: var(--text-muted);
       margin-bottom: 6px;
     }
 
     .history-note {
-      margin: 8px 0 0;
-      padding: 8px 10px;
-      border-radius: 8px;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
       background-color: var(--bg-cream);
+      border: 1px solid var(--border-light);
       font-size: 13px;
       white-space: pre-wrap;
     }
 
-    .report-box {
-      width: 100%;
-      min-height: 170px;
-      margin-top: 10px;
+    .report-preview {
+      margin-top: 12px;
+      min-height: 165px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
-      background-color: #FFFFFF;
     }
 
     footer.rop-footer {
-      margin-top: 32px;
-      padding: 20px 16px;
-      border-top: 1px solid var(--border-soft);
-      background-color: var(--bg-cream);
-      color: var(--text-main);
-      font-size: 13px;
+      max-width: 760px;
+      margin: 24px auto 0;
+      padding: 18px 16px;
+      border-top: 1px solid var(--border-light);
       text-align: center;
+      font-size: 13px;
+      color: var(--text-main);
     }
 
     .rop-footer-note {
-      margin-top: 6px;
+      margin: 6px 0 0;
       font-size: 12px;
-      color: var(--green-sage);
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="app-header">
-      <span class="badge">Ruang Ortu Paham · SD Kelas 3–6</span>
-      <h1>Pantauan Belajar &amp; Rekomendasi Pendampingan</h1>
-      <p class="subtitle">Catat pola mingguan anak dengan tenang, sesuaikan aktivitas dengan kelasnya, dan simpan catatan perkembangan di perangkat Anda.</p>
-    </header>
-
-    <!-- Bagian Profil Anak & Periode -->
-    <section class="card" id="profileSection" aria-label="Profil Anak">
-      <h2>1. Profil Anak &amp; Periode Pantauan</h2>
-      <div class="grid-2">
-        <div>
-          <label for="childNameInput">Nama Anak</label>
-          <input type="text" id="childNameInput" placeholder="Contoh: Raka" maxlength="60" />
+  <main class="page-wrap">
+    <!-- Kotak 1: Header Brand -->
+    <section class="top-box" aria-label="Identitas Ruang Ortu Paham">
+      <div class="brand-header">
+        <div class="brand-icon-col">
+          <div class="brand-icon-box" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 14c-4-4.5-10-6-16-6v24c6 0 12 1.5 16 6 4-4.5 10-6 16-6V8c-6 0-12 1.5-16 6z"/>
+              <path d="M24 14v24"/>
+              <path d="M24 11c0-3.5-2.2-6-5.5-6 0 3.2 2 5.5 5.5 6z"/>
+              <path d="M24 11c0-3.5 2.2-6 5.5-6 0 3.2-2 5.5-5.5 6z"/>
+            </svg>
+          </div>
+          <a class="brand-domain" href="https://ruangortupaham.id" target="_blank" rel="noopener">ruangortupaham.id</a>
         </div>
-        <div>
-          <label for="childGradeSelect">Kelas SD</label>
+        <div class="brand-text-col">
+          <h1>RUANG ORTU PAHAM</h1>
+          <p>Pantauan Belajar Mingguan &amp; Aksi 15 Menit &bull; 5 Menit Mengamati. 15 Menit Mendampingi. &bull; SD Kelas 3–6</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotak 2: Navigasi Panduan Orang Tua & Obrolan Guru -->
+    <section class="top-box" aria-label="Panduan Orang Tua dan Obrolan Guru">
+      <p class="guide-prompt">Butuh contoh ngobrol sama guru atau tips tambahan di rumah?</p>
+      <a class="btn-guide" href="panduan-ortu.html">Buka Panduan Orang Tua &rarr;</a>
+    </section>
+
+    <!-- Kotak 3: Profil Pendampingan & Periode -->
+    <section class="top-box" id="profilSection" aria-label="Profil Pendampingan">
+      <p class="section-eyebrow">PROFIL PENDAMPINGAN</p>
+      <p class="section-lead">Lengkapi identitas belajar anak agar rekomendasi kalimat dan catatan mingguan terasa lebih personal.</p>
+
+      <div class="field-group">
+        <label for="childNameInput">Nama Anak</label>
+        <input type="text" id="childNameInput" placeholder="Contoh: Akbar" maxlength="60" />
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <label for="childGradeSelect">Kelas</label>
           <select id="childGradeSelect">
             <option value="3">SD Kelas 3</option>
             <option value="4">SD Kelas 4</option>
@@ -298,12 +390,14 @@
             <option value="6">SD Kelas 6</option>
           </select>
         </div>
-        <div>
+
+        <div class="field-group">
           <label for="weekInput">Pekan Pantauan</label>
           <input type="week" id="weekInput" />
         </div>
-        <div>
-          <label for="filterChildSelect">Tampilkan Riwayat Anak</label>
+
+        <div class="field-group">
+          <label for="filterChildSelect">Filter Riwayat Anak</label>
           <select id="filterChildSelect">
             <option value="__ALL__">Semua Anak</option>
           </select>
@@ -316,39 +410,41 @@
         <button type="button" class="btn-danger btn-sm" id="deleteChildHistoryBtn">Hapus Riwayat Anak Ini</button>
       </div>
 
-      <textarea id="reportPreviewBox" class="report-box" readonly placeholder="Klik 'Lihat Laporan Perkembangan' untuk menampilkan ringkasan laporan anak yang dipilih..."></textarea>
+      <textarea id="reportPreviewBox" class="report-preview" readonly placeholder="Klik 'Lihat Laporan Perkembangan' untuk melihat ringkasan perkembangan anak..."></textarea>
     </section>
 
-    <!-- Bagian 4 Aspek Pantauan -->
-    <section class="card" aria-label="Empat Aspek Pantauan">
-      <h2>2. Empat Aspek Pantauan Mingguan</h2>
+    <!-- Kotak 4: Empat Aspek Pantauan Mingguan -->
+    <section class="top-box" aria-label="Empat Aspek Pantauan Mingguan">
+      <p class="section-eyebrow">PANTAUAN 4 ASPEK MINGGUAN</p>
+      <p class="section-lead">Pilih kondisi yang paling sesuai selama sepekan. Jika belum terlihat, pilih <strong>Belum diamati</strong>.</p>
+
       <div id="questionsContainer"></div>
 
-      <div style="margin-top: 12px;">
-        <label for="parentNoteInput">Catatan Orang Tua / Poin Diskusi dengan Wali Kelas</label>
-        <textarea id="parentNoteInput" placeholder="Tulis hal yang diamati di rumah minggu ini atau poin yang ingin ditanyakan ke guru..." maxlength="500"></textarea>
+      <div class="field-group" style="margin-top: 12px;">
+        <label for="parentNoteInput">Catatan Orang Tua / Poin untuk Guru</label>
+        <textarea id="parentNoteInput" placeholder="Tulis hal yang diamati di rumah atau poin yang ingin ditanyakan ke wali kelas..." maxlength="500"></textarea>
       </div>
 
       <div class="btn-row">
         <button type="button" class="btn-primary" id="saveObservationBtn">Simpan Pantauan Minggu Ini</button>
         <button type="button" class="btn-secondary" id="resetFormBtn">Bersihkan Pilihan</button>
       </div>
-      <div class="status-banner" id="statusBanner" role="status"></div>
+      <div class="status-note" id="statusBanner" role="status"></div>
     </section>
 
-    <!-- Ringkasan & Rekomendasi Berbasis Kelas + Jawaban -->
-    <section class="card" aria-label="Ringkasan dan Rekomendasi">
-      <h2>3. Ringkasan &amp; Rekomendasi Aktivitas</h2>
+    <!-- Kotak 5: Ringkasan & Rekomendasi Aktivitas Berbasis Kelas + Jawaban -->
+    <section class="top-box" aria-label="Ringkasan dan Rekomendasi">
+      <p class="section-eyebrow">RINGKASAN &amp; REKOMENDASI AKTIVITAS</p>
       <div id="summaryContainer"></div>
       <div id="recommendationsContainer" style="margin-top: 12px;"></div>
     </section>
 
-    <!-- Riwayat & Perbandingan Mingguan -->
-    <section class="card" aria-label="Riwayat Pantauan">
-      <h2>4. Riwayat &amp; Perbandingan Perkembangan</h2>
+    <!-- Kotak 6: Riwayat & Perbandingan Perkembangan -->
+    <section class="top-box" aria-label="Riwayat Perkembangan">
+      <p class="section-eyebrow">RIWAYAT &amp; PERBANDINGAN MINGGUAN</p>
       <div id="historyContainer"></div>
     </section>
-  </div>
+  </main>
 
   <footer class="rop-footer">
     <p>&copy; 2026 <strong>Ruang Ortu Paham</strong> &middot; Dongkrak Digital. Hak cipta dilindungi.</p>
@@ -356,34 +452,29 @@
   </footer>
 
   <script>
-    /*
-     * Ruang Ortu Paham - Skrip Pendukung
-     * Hak Cipta (c) 2026 Dongkrak Digital / ruangortupaham.id.
-     * Tidak untuk diperjualbelikan atau didistribusikan ulang tanpa izin.
-     */
     (function () {
       const CURRENT_KEY = 'rop_pantauan_current_v5';
       const HISTORY_KEY = 'rop_pantauan_history_v5';
 
-      const ASPECTS = [
+      const OBSERVATION_QUESTIONS = [
         {
           key: 'tugas',
-          label: 'Tanggung jawab dan penyelesaian tugas',
+          aspectLabel: 'Tanggung jawab dan penyelesaian tugas',
           question: 'Bagaimana sikap anak saat memulai dan menyelesaikan PR atau tugas sekolah minggu ini?'
         },
         {
           key: 'matematika',
-          label: 'Pemahaman matematika dan konsep pelajaran',
+          aspectLabel: 'Pemahaman matematika dan konsep pelajaran',
           question: 'Bagaimana pemahaman anak terhadap konsep pelajaran dan hitungan/logika minggu ini?'
         },
         {
           key: 'bacaan',
-          label: 'Membaca dan memahami informasi',
+          aspectLabel: 'Membaca dan memahami informasi',
           question: 'Bagaimana kemampuan anak membaca soal, cerita, atau instruksi dan menangkap maknanya?'
         },
         {
           key: 'suasana',
-          label: 'Fokus, kesiapan, dan ketekunan',
+          aspectLabel: 'Fokus, kesiapan, dan ketekunan',
           question: 'Bagaimana fokus, kesiapan belajar, dan ketekunan anak saat menghadapi bagian yang agak menantang?'
         }
       ];
@@ -396,29 +487,28 @@
       ];
 
       const SUMMARY_DESCRIPTIONS = {
-        mandiri: 'Anak sudah cukup mandiri pada aspek ini; pertahankan rutinitas singkat dan beri apresiasi atas konsistensinya.',
-        sedikit_bantuan: 'Anak sudah mulai paham, namun masih terbantu jika ada arahan awal atau pengecekan singkat.',
-        pendampingan: 'Aspek ini masih membutuhkan pendampingan lebih dekat dan bertahap agar anak tidak merasa terbebani.',
+        mandiri: 'Sudah cukup mandiri pada aspek ini; pertahankan rutinitas singkat dan beri apresiasi atas konsistensinya.',
+        sedikit_bantuan: 'Sudah mulai paham, namun masih terbantu jika ada arahan awal atau pengecekan singkat.',
+        pendampingan: 'Masih membutuhkan pendampingan lebih dekat dan bertahap agar anak tidak merasa terbebani.',
         belum_diamati: 'Belum diamati pada pekan ini; tidak perlu dipaksakan menilai—amati secara santai di sesi berikutnya.'
       };
 
-      // Database aktivitas terstruktur per kelas (3–6) dan aspek pantauan
       const PANDUAN_DATABASE = {
         '3': {
           tugas: {
-            pendampingan: 'Susun daftar mini 2 langkah sebelum mulai (misalnya: siapkan buku lalu kerjakan 3 soal dulu) dan beri jeda singkat.',
-            sedikit_bantuan: 'Minta anak mengecek sendiri kelengkapan tugas setelah selesai sebelum dimasukkan ke tas.'
+            pendampingan: 'Susun target mini 2 langkah sebelum mulai (misalnya siapkan buku lalu kerjakan 3 soal dulu) dan beri jeda singkat.',
+            sedikit_bantuan: 'Ajak anak mengecek sendiri kelengkapan tugas setelah selesai sebelum dimasukkan ke tas.'
           },
           matematika: {
-            pendampingan: 'Latihan perkalian dasar, pembagian sederhana, dan soal cerita pendek menggunakan benda nyata di sekitar rumah.',
-            sedikit_bantuan: 'Uji 3–4 soal cerita sehari-hari (uang jajan atau buah) dan minta anak menjelaskan caranya dengan kalimat sendiri.'
+            pendampingan: 'Latihan perkalian dasar, pembagian sederhana, dan soal cerita pendek menggunakan benda nyata di rumah.',
+            sedikit_bantuan: 'Coba 3–4 soal cerita sehari-hari lalu minta anak menjelaskan caranya dengan bahasanya sendiri.'
           },
           bacaan: {
-            pendampingan: 'Baca paragraf pendek bersama bergantian lalu tanyakan "siapa, apa, dan di mana" secara santai.',
+            pendampingan: 'Baca paragraf pendek bergantian lalu tanyakan "siapa, apa, dan di mana" secara santai.',
             sedikit_bantuan: 'Minta anak menggarisbawahi kata kunci pada soal sebelum menjawab.'
           },
           suasana: {
-            pendampingan: 'Gunakan sesi belajar singkat 15 menit dengan meja rapi dan jauhkan distraksi layar.',
+            pendampingan: 'Gunakan sesi belajar singkat 15 menit di area tenang dan jauhkan distraksi layar.',
             sedikit_bantuan: 'Beri pujian spesifik saat anak bertahan menyelesaikan satu target kecil meski sempat ragu.'
           }
         },
@@ -429,7 +519,7 @@
           },
           matematika: {
             pendampingan: 'Latihan pecahan dasar, pengukuran (panjang/berat/waktu), dan pemecahan soal cerita bertahap.',
-            sedikit_bantuan: 'Latih soal cerita 2 langkah dan minta anak menyebutkan informasi yang diketahui serta yang ditanyakan.'
+            sedikit_bantuan: 'Latih soal cerita 2 langkah dan minta anak menyebutkan hal yang diketahui serta yang ditanyakan.'
           },
           bacaan: {
             pendampingan: 'Ajak anak merangkum isi bacaan dalam 1–2 kalimat sederhana setelah selesai membaca.',
@@ -446,7 +536,7 @@
             sedikit_bantuan: 'Latih kemandirian mengelola tenggat tugas sambil tetap mengecek progres secara berkala.'
           },
           matematika: {
-            pendampingan: 'Latihan operasi pecahan, perbandingan, dan penerapan matematika dalam situasi sehari-hari.',
+            pendampingan: 'Latihan operasi pecahan, perbandingan, dan penerapan matematika dalam kehidupan sehari-hari.',
             sedikit_bantuan: 'Bahas variasi soal perbandingan atau pecahan dan minta anak membandingkan dua cara penyelesaian.'
           },
           bacaan: {
@@ -455,7 +545,7 @@
           },
           suasana: {
             pendampingan: 'Ciptakan ruang tenang dan bantu anak mengenali tanda lelah sebelum emosi memuncak.',
-            sedikit_bantuan: 'Dukung anak menyusun strategi belajar sendiri (misalnya mulai dari topik yang paling dikuasai).'
+            sedikit_bantuan: 'Dukung anak menyusun urutan belajar sendiri (misalnya mulai dari bagian yang paling dikuasai).'
           }
         },
         '6': {
@@ -465,15 +555,15 @@
           },
           matematika: {
             pendampingan: 'Latihan pemecahan masalah, perbandingan, dan penguatan konsep dasar sebagai persiapan transisi ke SMP.',
-            sedikit_bantuan: 'Latih soal cerita campuran dan evaluasi kesalahan konsep agar tidak terulang di ujian/tugas berikutnya.'
+            sedikit_bantuan: 'Latih soal cerita campuran dan evaluasi kesalahan konsep agar tidak terulang pada latihan berikutnya.'
           },
           bacaan: {
-            pendampingan: 'Latih membaca soal analitis pelan-pelan agar jebakan kata atau syarat soal tidak terlewat.',
-            sedikit_bantuan: 'Minta anak menuliskan ulang inti soal dengan bahasanya sendiri sebelum mulai menghitung.'
+            pendampingan: 'Latih membaca soal analitis pelan-pelan agar syarat atau jebakan soal tidak terlewat.',
+            sedikit_bantuan: 'Minta anak menuliskan ulang inti soal dengan kalimatnya sendiri sebelum mulai menghitung.'
           },
           suasana: {
             pendampingan: 'Jaga ritme belajar terukur dan beri ruang ngobrol santai untuk mengurangi tekanan menjelang evaluasi.',
-            sedikit_bantuan: 'Bangun kebiasaan evaluasi diri singkat setelah latihan selesai agar anak percaya diri menghadapi materi lanjutan.'
+            sedikit_bantuan: 'Bangun kebiasaan evaluasi diri singkat setelah latihan selesai agar anak lebih percaya diri.'
           }
         }
       };
@@ -499,7 +589,7 @@
           .replace(/'/g, '&#39;');
       }
 
-      function normalizeChildId(name) {
+      function normalizeChildKey(name) {
         const cleaned = String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
         return cleaned || 'anak_tanpa_nama';
       }
@@ -526,10 +616,10 @@
       function sanitizeAnswers(raw) {
         const base = getDefaultAnswers();
         if (!raw || typeof raw !== 'object') return base;
-        const valid = new Set(ANSWER_OPTIONS.map((o) => o.value));
-        ASPECTS.forEach((asp) => {
-          if (valid.has(raw[asp.key])) {
-            base[asp.key] = raw[asp.key];
+        const allowed = new Set(ANSWER_OPTIONS.map((o) => o.value));
+        OBSERVATION_QUESTIONS.forEach((item) => {
+          if (allowed.has(raw[item.key])) {
+            base[item.key] = raw[item.key];
           }
         });
         return base;
@@ -539,25 +629,25 @@
         try {
           const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
           if (!Array.isArray(parsed)) return [];
-          return parsed.map((item, idx) => {
-            const name = String(item.childName || item.name || 'Anak').trim() || 'Anak';
-            const grade = ['3', '4', '5', '6'].includes(String(item.childGrade || item.grade))
-              ? String(item.childGrade || item.grade)
+          return parsed.map((entry, idx) => {
+            const childName = String(entry.childName || entry.name || 'Anak').trim() || 'Anak';
+            const childGrade = ['3', '4', '5', '6'].includes(String(entry.childGrade || entry.grade))
+              ? String(entry.childGrade || entry.grade)
               : '3';
-            const week = String(item.week || getCurrentWeekValue());
-            const childId = item.childId || `${normalizeChildId(name)}__k${grade}`;
+            const week = String(entry.week || getCurrentWeekValue());
+            const childId = entry.childId || `${normalizeChildKey(childName)}__k${childGrade}`;
             return {
-              id: item.id || `entry_${idx}_${week}`,
+              id: entry.id || `obs_${idx}_${week}`,
               childId,
-              childName: name,
-              childGrade: grade,
+              childName,
+              childGrade,
               week,
-              answers: sanitizeAnswers(item.answers),
-              note: String(item.note || ''),
-              updatedAt: item.updatedAt || new Date().toISOString()
+              answers: sanitizeAnswers(entry.answers),
+              note: String(entry.note || ''),
+              updatedAt: entry.updatedAt || new Date().toISOString()
             };
           });
-        } catch (err) {
+        } catch (e) {
           return [];
         }
       }
@@ -585,7 +675,7 @@
             answers: sanitizeAnswers(parsed.answers),
             note: String(parsed.note || '')
           };
-        } catch (err) {
+        } catch (e) {
           return {
             childName: '',
             childGrade: '3',
@@ -609,28 +699,28 @@
 
       function renderQuestionsForm() {
         elQuestions.innerHTML = '';
-        ASPECTS.forEach((asp) => {
-          const block = document.createElement('div');
-          block.className = 'aspect-block';
+        OBSERVATION_QUESTIONS.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'aspect-card';
 
           const title = document.createElement('div');
           title.className = 'aspect-title';
-          title.textContent = asp.label;
+          title.textContent = item.aspectLabel;
 
-          const q = document.createElement('div');
-          q.className = 'aspect-question';
-          q.textContent = asp.question;
+          const qText = document.createElement('div');
+          qText.className = 'aspect-question';
+          qText.textContent = item.question;
 
           const grid = document.createElement('div');
           grid.className = 'options-grid';
 
           ANSWER_OPTIONS.forEach((opt) => {
-            const pill = document.createElement('label');
-            pill.className = 'option-pill';
+            const labelEl = document.createElement('label');
+            labelEl.className = 'option-item';
 
             const radio = document.createElement('input');
             radio.type = 'radio';
-            radio.name = `aspect_${asp.key}`;
+            radio.name = `opt_${item.key}`;
             radio.value = opt.value;
             radio.addEventListener('change', () => {
               saveCurrentDraft();
@@ -640,24 +730,24 @@
             const span = document.createElement('span');
             span.textContent = opt.label;
 
-            pill.appendChild(radio);
-            pill.appendChild(span);
-            grid.appendChild(pill);
+            labelEl.appendChild(radio);
+            labelEl.appendChild(span);
+            grid.appendChild(labelEl);
           });
 
-          block.appendChild(title);
-          block.appendChild(q);
-          block.appendChild(grid);
-          elQuestions.appendChild(block);
+          card.appendChild(title);
+          card.appendChild(qText);
+          card.appendChild(grid);
+          elQuestions.appendChild(card);
         });
       }
 
       function readAnswersFromForm() {
         const res = getDefaultAnswers();
-        ASPECTS.forEach((asp) => {
-          const checked = document.querySelector(`input[name="aspect_${asp.key}"]:checked`);
+        OBSERVATION_QUESTIONS.forEach((item) => {
+          const checked = document.querySelector(`input[name="opt_${item.key}"]:checked`);
           if (checked) {
-            res[asp.key] = checked.value;
+            res[item.key] = checked.value;
           }
         });
         return res;
@@ -665,75 +755,66 @@
 
       function setAnswersToForm(answers) {
         const safe = sanitizeAnswers(answers);
-        ASPECTS.forEach((asp) => {
-          const val = safe[asp.key];
-          const radio = document.querySelector(`input[name="aspect_${asp.key}"][value="${val}"]`);
+        OBSERVATION_QUESTIONS.forEach((item) => {
+          const val = safe[item.key];
+          const radio = document.querySelector(`input[name="opt_${item.key}"][value="${val}"]`);
           if (radio) radio.checked = true;
         });
       }
 
-      function getOptionMeta(value) {
+      function getOptionInfo(value) {
         return ANSWER_OPTIONS.find((o) => o.value === value) || ANSWER_OPTIONS[3];
       }
 
-      // Logika rekomendasi membaca dua data sekaligus: childGrade + answers
       function determineRecommendedCategory(childGrade, answers) {
         const gradeKey = ['3', '4', '5', '6'].includes(String(childGrade)) ? String(childGrade) : '3';
-        const safeAnswers = sanitizeAnswers(answers);
-        const gradeBank = PANDUAN_DATABASE[gradeKey] || PANDUAN_DATABASE['3'];
-        const items = [];
+        const safeAns = sanitizeAnswers(answers);
+        const bank = PANDUAN_DATABASE[gradeKey] || PANDUAN_DATABASE['3'];
+        const recs = [];
 
-        ASPECTS.forEach((asp) => {
-          const ans = safeAnswers[asp.key];
-          if (ans === 'pendampingan' || ans === 'sedikit_bantuan') {
-            const text =
-              (gradeBank[asp.key] && gradeBank[asp.key][ans]) ||
-              SUMMARY_DESCRIPTIONS[ans];
-            items.push({
-              aspectKey: asp.key,
-              aspectLabel: asp.label,
-              level: ans,
-              text
+        OBSERVATION_QUESTIONS.forEach((item) => {
+          const status = safeAns[item.key];
+          if (status === 'pendampingan' || status === 'sedikit_bantuan') {
+            const advice = (bank[item.key] && bank[item.key][status]) || SUMMARY_DESCRIPTIONS[status];
+            recs.push({
+              title: `${item.aspectLabel} (SD Kelas ${gradeKey})`,
+              text: advice
             });
           }
         });
 
-        if (items.length === 0) {
-          const allUnobserved = ASPECTS.every((asp) => safeAnswers[asp.key] === 'belum_diamati');
-          if (allUnobserved) {
-            items.push({
-              aspectKey: 'umum',
-              aspectLabel: `Kelas ${gradeKey} — Mulai dari 15 Menit Santai`,
-              level: 'belum_diamati',
-              text: 'Pilih satu waktu luang ringan di rumah untuk mengamati kebiasaan belajar anak tanpa memberi target berlebihan.'
+        if (recs.length === 0) {
+          const onlyUnobserved = OBSERVATION_QUESTIONS.every((item) => safeAns[item.key] === 'belum_diamati');
+          if (onlyUnobserved) {
+            recs.push({
+              title: `SD Kelas ${gradeKey} — Mulai dari 15 Menit Santai`,
+              text: 'Pilih satu sesi singkat di rumah untuk mengamati kebiasaan belajar anak tanpa memberi target berlebihan.'
             });
           } else {
-            items.push({
-              aspectKey: 'umum',
-              aspectLabel: `Kelas ${gradeKey} — Pertahankan Ritme Positif`,
-              level: 'mandiri',
-              text: 'Anak sudah menunjukkan kemandirian yang baik; beri apresiasi spesifik dan lanjutkan kebiasaan belajar yang sudah cocok.'
+            recs.push({
+              title: `SD Kelas ${gradeKey} — Pertahankan Kebiasaan Baik`,
+              text: 'Anak sudah menunjukkan kemandirian pada aspek yang terpantau; beri apresiasi spesifik dan lanjutkan ritme yang cocok.'
             });
           }
         }
 
-        return items;
+        return recs;
       }
 
       function renderSummary() {
-        const grade = elChildGrade.value;
         const name = (elChildName.value || '').trim() || 'Anak';
+        const grade = elChildGrade.value;
         const answers = readAnswersFromForm();
 
-        const lines = ASPECTS.map((asp) => {
-          const meta = getOptionMeta(answers[asp.key]);
-          const desc = SUMMARY_DESCRIPTIONS[answers[asp.key]] || '';
-          return `<li><strong>${escapeHTML(asp.label)}:</strong> ${escapeHTML(meta.label)} — ${escapeHTML(desc)}</li>`;
+        const itemsHtml = OBSERVATION_QUESTIONS.map((item) => {
+          const info = getOptionInfo(answers[item.key]);
+          const desc = SUMMARY_DESCRIPTIONS[answers[item.key]] || '';
+          return `<li><strong>${escapeHTML(item.aspectLabel)}:</strong> ${escapeHTML(info.label)} &mdash; ${escapeHTML(desc)}</li>`;
         }).join('');
 
         elSummary.innerHTML = `
           <p style="margin:0 0 8px;">Ringkasan untuk <strong>${escapeHTML(name)}</strong> (SD Kelas ${escapeHTML(grade)}):</p>
-          <ul style="margin:0; padding-left:18px;">${lines}</ul>
+          <ul style="margin:0; padding-left:18px;">${itemsHtml}</ul>
         `;
       }
 
@@ -746,8 +827,8 @@
         elRecommendations.innerHTML = recs
           .map(
             (rec) => `
-            <div class="rec-item">
-              <strong>${escapeHTML(rec.aspectLabel)}</strong>
+            <div class="rec-box">
+              <strong>${escapeHTML(rec.title)}</strong>
               <span>${escapeHTML(rec.text)}</span>
             </div>
           `
@@ -756,99 +837,94 @@
       }
 
       function computeAverageScore(answers) {
-        const scores = ASPECTS
-          .map((asp) => getOptionMeta(answers[asp.key]).score)
+        const scores = OBSERVATION_QUESTIONS
+          .map((item) => getOptionInfo(answers[item.key]).score)
           .filter((s) => typeof s === 'number');
-        if (scores.length === 0) return null;
+        if (!scores.length) return null;
         return scores.reduce((a, b) => a + b, 0) / scores.length;
       }
 
-      function buildComparisonText(currentItem, prevItem) {
+      function buildComparisonNote(currentItem, prevItem) {
         if (!prevItem) {
           return 'Catatan awal untuk anak ini (belum ada pekan sebelumnya untuk dibandingkan).';
         }
         const currAvg = computeAverageScore(currentItem.answers);
         const prevAvg = computeAverageScore(prevItem.answers);
         if (currAvg === null || prevAvg === null) {
-          return `Dibandingkan pekan ${prevItem.week}: terdapat pembaruan status pengamatan.`;
+          return `Dibandingkan pekan ${prevItem.week}: ada pembaruan catatan pengamatan.`;
         }
         const diff = currAvg - prevAvg;
         if (diff > 0.15) {
           return `Perkembangan membaik dibanding pekan ${prevItem.week} (rata-rata skor ${prevAvg.toFixed(1)} → ${currAvg.toFixed(1)}).`;
         }
         if (diff < -0.15) {
-          return `Perlu perhatian ekstra dibanding pekan ${prevItem.week} (rata-rata skor ${prevAvg.toFixed(1)} → ${currAvg.toFixed(1)}).`;
+          return `Perlu perhatian lebih dibanding pekan ${prevItem.week} (rata-rata skor ${prevAvg.toFixed(1)} → ${currAvg.toFixed(1)}).`;
         }
         return `Relatif stabil dibanding pekan ${prevItem.week} (rata-rata skor ${currAvg.toFixed(1)}).`;
       }
 
-      function refreshChildFilterOptions(historyList) {
-        const prevSelected = elFilterChild.value || '__ALL__';
-        const map = new Map();
+      function refreshChildFilter(historyList) {
+        const prev = elFilterChild.value || '__ALL__';
+        const childMap = new Map();
         historyList.forEach((item) => {
-          if (!map.has(item.childId)) {
-            map.set(item.childId, `${item.childName} (Kelas ${item.childGrade})`);
+          if (!childMap.has(item.childId)) {
+            childMap.set(item.childId, `${item.childName} (SD Kelas ${item.childGrade})`);
           }
         });
 
         elFilterChild.innerHTML = '<option value="__ALL__">Semua Anak</option>';
-        map.forEach((label, id) => {
+        childMap.forEach((label, id) => {
           const opt = document.createElement('option');
           opt.value = id;
           opt.textContent = label;
           elFilterChild.appendChild(opt);
         });
 
-        if (prevSelected === '__ALL__' || map.has(prevSelected)) {
-          elFilterChild.value = prevSelected;
-        } else {
-          elFilterChild.value = '__ALL__';
-        }
+        elFilterChild.value = prev === '__ALL__' || childMap.has(prev) ? prev : '__ALL__';
       }
 
       function renderHistory() {
         const allHistory = loadHistorySafe();
-        refreshChildFilterOptions(allHistory);
+        refreshChildFilter(allHistory);
 
-        const selectedFilter = elFilterChild.value;
-        const filtered = selectedFilter === '__ALL__'
+        const filterVal = elFilterChild.value;
+        const visibleList = filterVal === '__ALL__'
           ? allHistory
-          : allHistory.filter((item) => item.childId === selectedFilter);
+          : allHistory.filter((item) => item.childId === filterVal);
 
-        if (filtered.length === 0) {
-          elHistory.innerHTML = '<p class="subtitle" style="color:var(--text-muted);">Belum ada riwayat pantauan tersimpan untuk pilihan ini.</p>';
+        if (!visibleList.length) {
+          elHistory.innerHTML = '<p class="section-lead" style="margin:0; color:var(--text-muted);">Belum ada riwayat pantauan tersimpan.</p>';
           return;
         }
 
-        // Kelompokkan per anak dan urutkan berdasarkan pekan agar perbandingan akurat
-        const byChild = new Map();
+        const seriesByChild = new Map();
         allHistory.forEach((item) => {
-          if (!byChild.has(item.childId)) byChild.set(item.childId, []);
-          byChild.get(item.childId).push(item);
+          if (!seriesByChild.has(item.childId)) seriesByChild.set(item.childId, []);
+          seriesByChild.get(item.childId).push(item);
         });
-        byChild.forEach((list) => list.sort((a, b) => a.week.localeCompare(b.week)));
+        seriesByChild.forEach((arr) => arr.sort((a, b) => a.week.localeCompare(b.week)));
 
-        const sortedDisplay = [...filtered].sort((a, b) => b.week.localeCompare(a.week));
+        const sortedDesc = [...visibleList].sort((a, b) => b.week.localeCompare(a.week));
 
-        elHistory.innerHTML = sortedDisplay
+        elHistory.innerHTML = sortedDesc
           .map((item) => {
-            const childSeries = byChild.get(item.childId) || [];
-            const idxInSeries = childSeries.findIndex((x) => x.id === item.id);
-            const prevEntry = idxInSeries > 0 ? childSeries[idxInSeries - 1] : null;
-            const comparisonText = buildComparisonText(item, prevEntry);
+            const series = seriesByChild.get(item.childId) || [];
+            const idx = series.findIndex((x) => x.id === item.id);
+            const prev = idx > 0 ? series[idx - 1] : null;
+            const compText = buildComparisonNote(item, prev);
 
-            const aspectSummary = ASPECTS.map((asp) => {
-              const label = getOptionMeta(item.answers[asp.key]).label;
-              return `<strong>${escapeHTML(asp.label)}:</strong> ${escapeHTML(label)}`;
-            }).join(' · ');
+            const aspectSummary = OBSERVATION_QUESTIONS.map((q) => {
+              const lbl = getOptionInfo(item.answers[q.key]).label;
+              return `<strong>${escapeHTML(q.aspectLabel)}:</strong> ${escapeHTML(lbl)}`;
+            }).join(' &bull; ');
 
             return `
-              <article class="history-card" data-entry-id="${escapeHTML(item.id)}">
-                <div class="history-meta">
-                  <strong>${escapeHTML(item.childName)}</strong> · SD Kelas ${escapeHTML(item.childGrade)} · Pekan ${escapeHTML(item.week)}
+              <article class="history-item">
+                <div class="history-head">
+                  <strong>${escapeHTML(item.childName)}</strong> &bull; SD Kelas ${escapeHTML(item.childGrade)} &bull; Pekan ${escapeHTML(item.week)}
                 </div>
                 <div style="font-size:13px;">${aspectSummary}</div>
-                <div style="font-size:12px; color:var(--green-sage); margin-top:6px;">${escapeHTML(comparisonText)}</div>
+                <div style="font-size:12px; color:var(--green-mid); margin-top:6px;">${escapeHTML(compText)}</div>
                 ${item.note ? `<div class="history-note">${escapeHTML(item.note)}</div>` : ''}
                 <div class="btn-row">
                   <button type="button" class="btn-secondary btn-sm" data-action="edit" data-id="${escapeHTML(item.id)}">Edit / Perbaiki</button>
@@ -860,8 +936,8 @@
           .join('');
       }
 
-      function showStatus(msg) {
-        elStatus.textContent = msg;
+      function showStatus(text) {
+        elStatus.textContent = text;
         elStatus.style.display = 'block';
       }
 
@@ -871,16 +947,15 @@
         const week = elWeekInput.value || getCurrentWeekValue();
         const answers = readAnswersFromForm();
         const note = (elNote.value || '').trim();
-        const childId = `${normalizeChildId(childName)}__k${childGrade}`;
+        const childId = `${normalizeChildKey(childName)}__k${childGrade}`;
 
         const history = loadHistorySafe();
-        // Cegah penyimpanan ganda pada anak + kelas + pekan yang sama
-        const existingIndex = history.findIndex(
-          (entry) => entry.childId === childId && entry.week === week
+        const existingIdx = history.findIndex(
+          (item) => item.childId === childId && item.week === week
         );
 
         const record = {
-          id: existingIndex >= 0 ? history[existingIndex].id : `obs_${Date.now()}`,
+          id: existingIdx >= 0 ? history[existingIdx].id : `obs_${Date.now()}`,
           childId,
           childName,
           childGrade,
@@ -890,12 +965,12 @@
           updatedAt: new Date().toISOString()
         };
 
-        if (existingIndex >= 0) {
-          history[existingIndex] = record;
-          showStatus(`Pantauan ${childName} (Kelas ${childGrade}) untuk pekan ${week} diperbarui (data ganda dicegah).`);
+        if (existingIdx >= 0) {
+          history[existingIdx] = record;
+          showStatus(`Pantauan ${childName} (SD Kelas ${childGrade}) untuk pekan ${week} diperbarui (data ganda dicegah).`);
         } else {
           history.push(record);
-          showStatus(`Pantauan ${childName} (Kelas ${childGrade}) untuk pekan ${week} berhasil disimpan.`);
+          showStatus(`Pantauan ${childName} (SD Kelas ${childGrade}) untuk pekan ${week} berhasil disimpan.`);
         }
 
         saveHistorySafe(history);
@@ -906,76 +981,76 @@
       function handleDeleteChildHistory() {
         const allHistory = loadHistorySafe();
         const filterVal = elFilterChild.value;
-        const activeChildId =
+        const targetChildId =
           filterVal && filterVal !== '__ALL__'
             ? filterVal
-            : `${normalizeChildId(elChildName.value)}__k${elChildGrade.value}`;
+            : `${normalizeChildKey(elChildName.value)}__k${elChildGrade.value}`;
 
-        const remaining = allHistory.filter((item) => item.childId !== activeChildId);
-        if (remaining.length === allHistory.length) {
+        const next = allHistory.filter((item) => item.childId !== targetChildId);
+        if (next.length === allHistory.length) {
           showStatus('Tidak ada riwayat tersimpan untuk anak yang dipilih.');
           return;
         }
 
-        saveHistorySafe(remaining);
+        saveHistorySafe(next);
         renderHistory();
-        showStatus('Riwayat untuk anak tersebut telah dihapus.');
+        showStatus('Riwayat untuk anak yang dipilih telah dihapus.');
       }
 
-      function buildReportText() {
+      function buildReportContent() {
         const allHistory = loadHistorySafe();
         const filterVal = elFilterChild.value;
-        const targetList =
+        const rows =
           filterVal && filterVal !== '__ALL__'
             ? allHistory.filter((item) => item.childId === filterVal)
             : allHistory;
 
-        if (targetList.length === 0) {
-          return 'Belum ada data pantauan untuk disusun ke dalam laporan.';
+        if (!rows.length) {
+          return 'Belum ada data pantauan untuk ditampilkan pada laporan.';
         }
 
-        const ordered = [...targetList].sort((a, b) => a.week.localeCompare(b.week));
-        const lines = [
+        const ordered = [...rows].sort((a, b) => a.week.localeCompare(b.week));
+        const out = [
           'LAPORAN PERKEMBANGAN BELAJAR ANAK — RUANG ORTU PAHAM',
           '===================================================='
         ];
 
         ordered.forEach((entry) => {
-          lines.push(`Nama Anak : ${entry.childName}`);
-          lines.push(`Kelas     : SD Kelas ${entry.childGrade}`);
-          lines.push(`Pekan     : ${entry.week}`);
-          ASPECTS.forEach((asp) => {
-            const label = getOptionMeta(entry.answers[asp.key]).label;
-            lines.push(`- ${asp.label}: ${label}`);
+          out.push(`Nama Anak : ${entry.childName}`);
+          out.push(`Kelas     : SD Kelas ${entry.childGrade}`);
+          out.push(`Pekan     : ${entry.week}`);
+          OBSERVATION_QUESTIONS.forEach((q) => {
+            const lbl = getOptionInfo(entry.answers[q.key]).label;
+            out.push(`- ${q.aspectLabel}: ${lbl}`);
           });
           if (entry.note) {
-            lines.push(`Catatan   : ${entry.note}`);
+            out.push(`Catatan   : ${entry.note}`);
           }
           const recs = determineRecommendedCategory(entry.childGrade, entry.answers);
-          lines.push('Rekomendasi:');
-          recs.forEach((r) => lines.push(`  * ${r.aspectLabel}: ${r.text}`));
-          lines.push('----------------------------------------------------');
+          out.push('Rekomendasi:');
+          recs.forEach((r) => out.push(`  * ${r.title}: ${r.text}`));
+          out.push('----------------------------------------------------');
         });
 
-        return lines.join('\n');
+        return out.join('\n');
       }
 
       function handleViewReport() {
-        elReportPreview.value = buildReportText();
+        elReportPreview.value = buildReportContent();
       }
 
       function handleDownloadReport() {
-        const content = buildReportText();
-        elReportPreview.value = content;
-        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const text = buildReportContent();
+        elReportPreview.value = text;
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
         const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        const safeName = normalizeChildId(elChildName.value || 'laporan').replace(/[^a-z0-9]+/g, '_');
-        link.href = url;
-        link.download = `laporan-ruang-ortu-paham-${safeName}.txt`;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        const a = document.createElement('a');
+        const slug = normalizeChildKey(elChildName.value || 'laporan').replace(/[^a-z0-9]+/g, '_');
+        a.href = url;
+        a.download = `laporan-ruang-ortu-paham-${slug}.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
         URL.revokeObjectURL(url);
       }
 
@@ -983,26 +1058,26 @@
         const btn = event.target.closest('button[data-action]');
         if (!btn) return;
         const action = btn.getAttribute('data-action');
-        const entryId = btn.getAttribute('data-id');
+        const id = btn.getAttribute('data-id');
         const history = loadHistorySafe();
 
         if (action === 'edit') {
-          const target = history.find((item) => item.id === entryId);
-          if (!target) return;
-          elChildName.value = target.childName;
-          elChildGrade.value = target.childGrade;
-          elWeekInput.value = target.week;
-          elNote.value = target.note || '';
-          setAnswersToForm(target.answers);
+          const found = history.find((item) => item.id === id);
+          if (!found) return;
+          elChildName.value = found.childName;
+          elChildGrade.value = found.childGrade;
+          elWeekInput.value = found.week;
+          elNote.value = found.note || '';
+          setAnswersToForm(found.answers);
           saveCurrentDraft();
           updateSummaryAndRecommendations();
-          showStatus(`Mode edit aktif untuk ${target.childName} (pekan ${target.week}). Klik "Simpan Pantauan Minggu Ini" setelah diperbaiki.`);
+          showStatus(`Memuat data ${found.childName} (pekan ${found.week}) ke form. Klik "Simpan Pantauan Minggu Ini" setelah diperbaiki.`);
           elChildName.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else if (action === 'delete') {
-          const next = history.filter((item) => item.id !== entryId);
+          const next = history.filter((item) => item.id !== id);
           saveHistorySafe(next);
           renderHistory();
-          showStatus('Catatan pekan tersebut dihapus.');
+          showStatus('Catatan pekan tersebut telah dihapus.');
         }
       });
 
@@ -1017,37 +1092,30 @@
         elNote.value = '';
         saveCurrentDraft();
         updateSummaryAndRecommendations();
-        showStatus('Pilihan aspek dan catatan dibersihkan.');
+        showStatus('Pilihan aspek dan catatan telah dibersihkan.');
       });
 
-      [elChildName, elChildGrade, elWeekInput, elNote].forEach((input) => {
-        input.addEventListener('input', () => {
+      [elChildName, elChildGrade, elWeekInput, elNote].forEach((ctrl) => {
+        ctrl.addEventListener('input', () => {
           saveCurrentDraft();
           updateSummaryAndRecommendations();
         });
-        input.addEventListener('change', () => {
+        ctrl.addEventListener('change', () => {
           saveCurrentDraft();
           updateSummaryAndRecommendations();
         });
       });
 
-      // Inisialisasi
       renderQuestionsForm();
-      const draft = loadCurrentSafe();
-      elChildName.value = draft.childName;
-      elChildGrade.value = draft.childGrade;
-      elWeekInput.value = draft.week || getCurrentWeekValue();
-      elNote.value = draft.note;
-      setAnswersToForm(draft.answers);
+      const initial = loadCurrentSafe();
+      elChildName.value = initial.childName;
+      elChildGrade.value = initial.childGrade;
+      elWeekInput.value = initial.week || getCurrentWeekValue();
+      elNote.value = initial.note;
+      setAnswersToForm(initial.answers);
       updateSummaryAndRecommendations();
       renderHistory();
     })();
   </script>
 </body>
 </html>
-<!--
-  Produk: Ruang Ortu Paham (SD Kelas 3-6)
-  Hak Cipta (c) 2026 Dongkrak Digital / ruangortupaham.id.
-  Hak cipta dilindungi undang-undang. Dilarang memperjualbelikan,
-  menyalin ulang untuk komersial, atau mendistribusikan tanpa izin tertulis.
--->
